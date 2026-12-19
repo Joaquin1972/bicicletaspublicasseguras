@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.className = 'js';</script>
+  <title>Plataforma por unas Bicicletas Públicas Seguras en Zaragoza</title>
+  <meta name="description"
+    content="Colectivo ciudadano de personas usuarias de Bizi Zaragoza que han sufrido caídas. Datos con su fuente, lo que pedimos y qué hacer si te has caído.">
+
+  <!-- PENDIENTE: <link rel="canonical"> y og:url cuando se decida si el dominio canónico lleva www. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Plataforma por unas Bicicletas Públicas Seguras en Zaragoza">
+  <meta property="og:description"
+    content="Colectivo ciudadano de personas usuarias de Bizi Zaragoza que han sufrido caídas. Datos con su fuente, lo que pedimos y qué hacer si te has caído.">
+  <!-- PENDIENTE: og:image (assets/og.jpg, 1200 × 630) cuando exista la imagen. -->
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/index.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" id="arriba">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#inicio">
+        <!-- PROVISIONAL: sustituir por assets/logo.svg cuando exista. -->
+        <img class="brand__logo" src="assets/logo.jpeg" width="996" height="996"
+          alt="Plataforma Bicicletas Públicas Seguras">
+      </a>
+      <nav class="site-nav" aria-label="Secciones">
+        <ul class="site-nav__list">
+          <li><a href="#cifras">Cifras</a></li>
+          <li><a href="#casos">Nuestros casos</a></li>
+          <li><a href="#pedimos">Qué pedimos</a></li>
+          <!-- Oculto mientras la sección de cronología esté oculta:
+          <li><a href="#cronologia">Cronología</a></li> -->
+          <li><a href="#te-has-caido">¿Te has caído?</a></li>
+          <li><a href="#informe">Informe</a></li>
+          <!-- Oculto mientras la sección «En los medios» esté oculta:
+          <li><a href="#prensa">Prensa</a></li> -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section id="inicio" class="section hero" aria-labelledby="hero-titulo">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <hgroup>
+            <p class="eyebrow">¿Quiénes somos?</p>
+            <h1 id="hero-titulo">Plataforma Bicicletas Públicas Seguras de Zaragoza
+            </h1>
+          </hgroup>
+          <!-- Orden móvil: llamadas antes de la entradilla. En escritorio, el CSS
+               coloca la entradilla antes (la entradilla no tiene enlaces, así
+               que el orden de tabulación no cambia). -->
+          <div class="hero__actions">
+            <a class="button" href="#te-has-caido">¿Te has caído? Qué hacer</a>
+            <a class="link-arrow" href="#cifras"><span class="link-arrow__text">Ver los datos</span> <span
+                aria-hidden="true">→</span></a>
+          </div>
+          <!-- Ampliado el 18/12/2026 con un resumen de la presentación de la
+               campaña en Donio. La causa se plantea como postura («Creemos»),
+               no como hecho: es lo que debe probar el informe independiente.
+               «No que desaparezca» cierra en párrafo propio (CLAUDE.md §2). -->
+          <div class="hero__lede">
+            <p>Somos personas usuarias de Bizi Zaragoza que nos hemos caído desde que arrancó el servicio nuevo. Ha
+              habido caídas leves, pero otras de carácter muy grave. Creemos que detrás están el agarre de las ruedas,
+              sobre todo con el suelo mojado, y un mantenimiento insuficiente para el uso que tienen las bicicletas.</p>
+            <p>Empezamos a organizarnos en otoño de 2025 y nos constituimos como plataforma en marzo de 2026. Reunimos
+              los casos, los datos y las respuestas que siguen sin llegar, y pedimos a la concesionaria y al
+              Ayuntamiento que mejoren el mantenimiento y que expertos independientes estudien el agarre de las
+              ruedas.</p>
+            <p>Mientras tanto, queremos pagar nosotros mismos <a href="#informe">un informe técnico
+                independiente</a> sobre la seguridad de las bicicletas y el agarre de sus ruedas, que sirva para
+              apoyar las reclamaciones de quienes se han caído. Lo financiamos con un micromecenazgo.</p>
+            <p>Queremos que el servicio funcione y que sea seguro, no que desaparezca.</p>
+          </div>
+        </div>
+
+        <div class="hero__counter counter">
+          <!--
+            El contador cuenta desde el 31 de marzo de 2026, NO desde el 1 de marzo
+            (CLAUDE.md §9, tarea 6): la fuente solo dice «marzo», y contar desde el día 1
+            daría la cifra máxima posible. Con el último día del mes la cifra es un mínimo
+            seguro, por eso dice «Al menos». Decisión aprobada el 18/12/2026.
+            Sustituir data-desde por la fecha exacta del registro de entrada en cuanto se
+            tenga, y quitar entonces «Al menos».
+          -->
+          <p class="counter__figure">
+            <span class="counter__pre">Al menos</span>
+            <span class="counter__num" data-desde="2026-03-31">0</span>
+            <span class="counter__unit">días sin respuesta del Ayuntamiento</span>
+          </p>
+          <noscript>
+            <p class="counter__fallback">Sin respuesta del Ayuntamiento desde marzo de 2026.</p>
+          </noscript>
+          <p class="counter__source">A nuestra petición del historial técnico de las bicicletas accidentadas, registrada
+            en marzo de 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alerta. Regla de encuadre (CLAUDE.md §6): toda precaución es temporal y va
+         con quién es responsable de arreglarlo. Nunca recomendar dejar el servicio. -->
+    <section id="alerta" class="alert section--dark" aria-labelledby="alerta-titulo">
+      <div class="alert__grid">
+        <div class="alert__body">
+          <!--
+            Cifras como mínimos («más del X %»): siguen siendo ciertas aunque entren
+            respuestas nuevas y nunca redondean al alza. Al actualizar, comprobar que
+            cada mínimo se cumple y cambiar la línea de fuente (respuestas y fecha).
+            Valores a 18/12/2026, 47 caídas distintas (49 respuestas; las filas
+            22 y 23 de la hoja repiten la 21): suelo mojado o lluvia 45 (95,7 %);
+            pintura vial o carril bici 36 (76,6 %).
+          -->
+          <h2 id="alerta-titulo">Más del 95&nbsp;% de&nbsp;las caídas, con&nbsp;el suelo&nbsp;mojado</h2>
+          <p class="alert__lead">Más del 95&nbsp;% de las caídas que recoge nuestro <a href="#te-has-caido">cuestionario</a> ocurrieron con lluvia o
+            con el pavimento mojado. Son solo las de quienes lo han rellenado; sabemos que hay muchas más.</p>
+
+          <p class="alert__while">Mientras no se revise el estado de las ruedas de la flota:</p>
+          <ul class="alert__list">
+            <li>Antes de sacar la bici, mira la rueda. Si la banda de rodadura está lisa, elige otra.</li>
+            <li>Con el suelo mojado, ten especial cuidado sobre la pintura vial blanca y en el carril bici: ahí
+              resbalaron más del 75&nbsp;% de quienes nos han contado su caída.</li>
+          </ul>
+
+          <!-- Fórmula vigente (CLAUDE.md §6). Literal: no se reescribe. -->
+          <p class="alert__responsibility">Que tú te quedes en casa no arregla el problema. Evitar el accidente no
+            debería ser tu responsabilidad, sino de quien mantiene el servicio.</p>
+
+          <!-- Línea de fuente sin fecha visible por decisión del 18/12/2026, aun
+               contradiciendo CLAUDE.md §6 regla 1. Valores comprobados a esa fecha
+               (ver comentario del titular). -->
+          <p class="alert__source">Fuente: cuestionario de la Plataforma. <a href="https://forms.gle/cZX9AiVcX9LEc5qS9"
+              target="_blank" rel="noopener">Rellénalo<span class="visually-hidden"> (se abre en otra
+                pestaña)</span></a> si te has caído.</p>
+        </div>
+
+        <!-- Foto documental. PROVISIONAL hasta tener el original con fecha y lugar. -->
+        <figure class="alert__figure">
+          <div class="alert__photo">
+            <img src="assets/estadobicis/foto3.jpeg" width="1536" height="2048" loading="lazy" decoding="async"
+              alt="Rueda de una bicicleta pública vista de frente, con la banda de rodadura sin dibujo, apoyada sobre la pintura blanca de un carril bici.">
+          </div>
+          <figcaption>Banda de rodadura completamente lisa sobre el pictograma de un carril bici.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap">
+        <p class="to-top"><a class="link-arrow" href="#arriba"><span class="link-arrow__text">Volver al principio</span> <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </section>
+
+    <!-- Cifras oficiales (CLAUDE.md §7, tabla «Oficiales»). Van separadas y
+         visualmente distintas de las propias (CLAUDE.md §6, regla 6).
+         Redacción literal de CLAUDE.md salvo «en Zaragoza» (ficha 1) y
+         «de septiembre de 2026» (ficha 4, de la reivindicación 5).
+         PENDIENTE: el colectivo está localizando la referencia de cada dato
+         (documento o enlace) para poder enlazarla. -->
+    <section id="cifras" class="section" aria-labelledby="cifras-titulo">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="cifras-titulo">Las cifras que sí son públicas</h2>
+          <p class="section__intro">Lo que han publicado el Ayuntamiento, la Policía Local y la prensa. Cada dato, con
+            su fuente.</p>
+        </header>
+
+        <ul class="ledger">
+          <li class="ledger__item">
+            <p class="ledger__fig">256</p>
+            <div class="ledger__body">
+              <p class="ledger__text">siniestros con bicicleta en Zaragoza en 2025, frente a 130 en 2024.</p>
+              <p class="source">Fuente: Memoria de la Policía Local de Zaragoza, 2025.</p>
+            </div>
+          </li>
+          <li class="ledger__item">
+            <p class="ledger__fig">409</p>
+            <div class="ledger__body">
+              <p class="ledger__text">incidentes comunicados entre enero de 2025 y marzo de 2026, sobre 8,6 millones de
+                usos. De ellos, 22 tienen expediente.</p>
+              <p class="source">Fuente: Ayuntamiento de Zaragoza, mayo de 2026.</p>
+            </div>
+          </li>
+          <li class="ledger__item">
+            <p class="ledger__fig">54,6&nbsp;%</p>
+            <div class="ledger__body">
+              <!-- PENDIENTE: medio y enlace de la noticia; aclarar qué son los 139
+                   (¿caídas?, ¿accidentes con Bizi?). Texto literal de CLAUDE.md. -->
+              <p class="ledger__text">de los accidentes fueron caídas. 105 de 139, en días de lluvia.</p>
+              <p class="source">Fuente: prensa, noviembre de 2025.</p>
+            </div>
+          </li>
+          <li class="ledger__item">
+            <p class="ledger__fig"><span class="ledger__pre">Unas</span> 140.000</p>
+            <div class="ledger__body">
+              <p class="ledger__text">personas recibieron la encuesta municipal de septiembre de 2026.</p>
+              <p class="source">Fuente: Ayuntamiento de Zaragoza, septiembre de 2026.</p>
+            </div>
+          </li>
+          <!--
+            PENDIENTE: sin fecha ni medio no se publica (CLAUDE.md §6, regla 1).
+            Activar cuando se tengan, completando la línea de fuente.
+          <li class="ledger__item">
+            <p class="ledger__fig"><span class="ledger__pre">Unos</span> 25.000&nbsp;€</p>
+            <div class="ledger__body">
+              <p class="ledger__text">Bilbaobizi, condenado a pagar unos 25.000 € por falta de mantenimiento.</p>
+              <p class="source">Fuente: sentencia citada en prensa.</p>
+            </div>
+          </li>
+          -->
+        </ul>
+
+        <p class="to-top"><a class="link-arrow" href="#arriba"><span class="link-arrow__text">Volver al principio</span> <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </section>
+
+    <!-- Datos propios: cuestionario de la Plataforma.
+         Cifras como mínimos («más del X %», «más de 1 de cada 3»), mismo criterio
+         que la alerta. Valores a 18/12/2026: 49 respuestas, 47 caídas distintas
+         (las filas 22 y 23 de la hoja repiten el accidente de la fila 21):
+           no lo comunicaron ni a Bizi ni al Ayuntamiento 18 de 47 (38,3 %);
+           lluvia o pavimento mojado 45 de 47 (95,7 %);
+           de quienes revisaron la rueda, lisa o desgastada 22 de 25 (88,0 %);
+           pintura vial o carril bici 36 de 47 (76,6 %).
+         Datos de salud (lesiones): solo respuestas con consentimiento de salud,
+         sin duplicados = 45 caídas. Con alguna lesión descrita 41 de 45 (91,1 %).
+         Al actualizar, comprobar que cada mínimo se sigue cumpliendo. -->
+    <section id="casos" class="section section--deep" aria-labelledby="casos-titulo">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="casos-titulo">Lo que dicen nuestros casos</h2>
+          <p class="section__intro">Estos datos salen de nuestro <a href="#te-has-caido">cuestionario</a>. Solo recogen las caídas de quienes lo han
+            rellenado; sabemos que hay muchas más.</p>
+        </header>
+
+        <!-- El argumento central (CLAUDE.md §7). Trazo de marcador: el único golpe
+             visual de esta vista. -->
+        <div class="key">
+          <p class="key__claim"><span class="marker">Más de 1 de cada 3</span> no comunicó su caída ni a Bizi ni al
+            Ayuntamiento.</p>
+          <p class="key__why">El Ayuntamiento cuenta los incidentes que le comunican. Entre quienes han rellenado nuestro
+            cuestionario, más de un tercio no lo hizo: la cifra oficial es un suelo, no el total.</p>
+        </div>
+
+        <!-- Rejilla de cuatro (CLAUDE.md §5, punto de rotura 4):
+             1 columna en móvil, 2 × 2 en tablet, 4 solo en escritorio. -->
+        <ul class="stats">
+          <li class="stat">
+            <p><span class="stat__fig">Más del 95&nbsp;%</span> se cayeron con lluvia o con el pavimento mojado.</p>
+          </li>
+          <li class="stat">
+            <p><span class="stat__fig">Más del 80&nbsp;%</span> de quienes revisaron la rueda la encontraron lisa o
+              desgastada.</p>
+          </li>
+          <li class="stat">
+            <p><span class="stat__fig">Más del 75&nbsp;%</span> resbalaron sobre pintura vial blanca o en el carril
+              bici.</p>
+          </li>
+          <li class="stat">
+            <p><span class="stat__fig">Más del 85&nbsp;%</span> sufrieron lesiones, en el momento o días después.</p>
+          </li>
+        </ul>
+
+        <!--
+          ======================================================================
+          OCULTO (decisión del 18/12/2026): gráfico mensual y «Dónde se repiten».
+          No se borra. Para volver a mostrarlo, quitar esta línea de apertura y
+          el cierre marcado «FIN DEL BLOQUE OCULTO». Los estilos siguen en
+          styles.css (apartado 11).
+          ======================================================================
+
+          [Nota] Gráfico mensual (CLAUDE.md §5, punto de rotura 1). Son 20 meses: en
+          móvil se desplaza en horizontal con aviso visible; nunca se comprime.
+          Meses a cero incluidos: ocultarlos falsearía la estacionalidad.
+          Barras en turquesa (2,63:1 sobre paper-deep): cada una lleva su valor
+          escrito y la tabla oculta es el respaldo accesible.
+          Valores a 18/12/2026: 46 caídas con fecha válida, sin duplicados (las
+          filas 22 y 23 de la hoja repiten el accidente de la fila 21); queda
+          fuera una con fecha 18/12/1994 (CLAUDE.md §9, tarea 7).
+          Altura de barra: v × unidad. Si algún mes pasa de 8, revisar unidad.
+          Antes de reactivarlo, actualizar valores, tabla y fecha del pie.
+
+        <figure class="chart" aria-labelledby="grafico-titulo">
+          <h3 id="grafico-titulo" class="chart__title">Caídas por mes</h3>
+          <p class="chart__lead">Más de la mitad de las caídas con fecha se concentran entre octubre de 2025 y febrero
+            de 2026.</p>
+
+          <p class="chart__hint" aria-hidden="true">Desliza para ver todos los meses <span>→</span></p>
+          <div class="chart__scroll" tabindex="0" role="region" aria-label="Gráfico de caídas por mes, desplazable">
+            <div class="chart__plot" aria-hidden="true">
+              <div class="chart__col" style="--v:1"><span class="chart__val">1</span><span class="chart__bar"></span><span class="chart__mes">may</span></div>
+              <div class="chart__col" style="--v:0"><span class="chart__val">0</span><span class="chart__bar"></span><span class="chart__mes">jun</span></div>
+              <div class="chart__col" style="--v:0"><span class="chart__val">0</span><span class="chart__bar"></span><span class="chart__mes">jul</span></div>
+              <div class="chart__col" style="--v:1"><span class="chart__val">1</span><span class="chart__bar"></span><span class="chart__mes">ago</span></div>
+              <div class="chart__col" style="--v:0"><span class="chart__val">0</span><span class="chart__bar"></span><span class="chart__mes">sep</span></div>
+              <div class="chart__col" style="--v:8"><span class="chart__val">8</span><span class="chart__bar"></span><span class="chart__mes">oct</span></div>
+              <div class="chart__col" style="--v:3"><span class="chart__val">3</span><span class="chart__bar"></span><span class="chart__mes">nov</span></div>
+              <div class="chart__col" style="--v:6"><span class="chart__val">6</span><span class="chart__bar"></span><span class="chart__mes">dic</span></div>
+              <div class="chart__col" style="--v:4"><span class="chart__val">4</span><span class="chart__bar"></span><span class="chart__mes">ene</span></div>
+              <div class="chart__col" style="--v:7"><span class="chart__val">7</span><span class="chart__bar"></span><span class="chart__mes">feb</span></div>
+              <div class="chart__col" style="--v:2"><span class="chart__val">2</span><span class="chart__bar"></span><span class="chart__mes">mar</span></div>
+              <div class="chart__col" style="--v:1"><span class="chart__val">1</span><span class="chart__bar"></span><span class="chart__mes">abr</span></div>
+              <div class="chart__col" style="--v:1"><span class="chart__val">1</span><span class="chart__bar"></span><span class="chart__mes">may</span></div>
+              <div class="chart__col" style="--v:1"><span class="chart__val">1</span><span class="chart__bar"></span><span class="chart__mes">jun</span></div>
+              <div class="chart__col" style="--v:0"><span class="chart__val">0</span><span class="chart__bar"></span><span class="chart__mes">jul</span></div>
+              <div class="chart__col" style="--v:1"><span class="chart__val">1</span><span class="chart__bar"></span><span class="chart__mes">ago</span></div>
+              <div class="chart__col" style="--v:1"><span class="chart__val">1</span><span class="chart__bar"></span><span class="chart__mes">sep</span></div>
+              <div class="chart__col" style="--v:2"><span class="chart__val">2</span><span class="chart__bar"></span><span class="chart__mes">oct</span></div>
+              <div class="chart__col" style="--v:6"><span class="chart__val">6</span><span class="chart__bar"></span><span class="chart__mes">nov</span></div>
+              <div class="chart__col" style="--v:1"><span class="chart__val">1</span><span class="chart__bar"></span><span class="chart__mes">dic</span></div>
+              <span class="chart__year" style="--desde:1; --meses:8">2025</span>
+              <span class="chart__year" style="--desde:9; --meses:12">2026</span>
+            </div>
+          </div>
+
+          [Nota] La tabla va dentro de un div oculto: una tabla no se encoge a 1px
+          ni recorta su contenido, y desbordaría la página en móvil.
+          <div class="visually-hidden">
+          <table>
+            <caption>Caídas por mes según el cuestionario de la Plataforma</caption>
+            <thead>
+              <tr><th scope="col">Mes</th><th scope="col">Caídas</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">mayo de 2025</th><td>1</td></tr>
+              <tr><th scope="row">junio de 2025</th><td>0</td></tr>
+              <tr><th scope="row">julio de 2025</th><td>0</td></tr>
+              <tr><th scope="row">agosto de 2025</th><td>1</td></tr>
+              <tr><th scope="row">septiembre de 2025</th><td>0</td></tr>
+              <tr><th scope="row">octubre de 2025</th><td>8</td></tr>
+              <tr><th scope="row">noviembre de 2025</th><td>3</td></tr>
+              <tr><th scope="row">diciembre de 2025</th><td>6</td></tr>
+              <tr><th scope="row">enero de 2026</th><td>4</td></tr>
+              <tr><th scope="row">febrero de 2026</th><td>7</td></tr>
+              <tr><th scope="row">marzo de 2026</th><td>2</td></tr>
+              <tr><th scope="row">abril de 2026</th><td>1</td></tr>
+              <tr><th scope="row">mayo de 2026</th><td>1</td></tr>
+              <tr><th scope="row">junio de 2026</th><td>1</td></tr>
+              <tr><th scope="row">julio de 2026</th><td>0</td></tr>
+              <tr><th scope="row">agosto de 2026</th><td>1</td></tr>
+              <tr><th scope="row">septiembre de 2026</th><td>1</td></tr>
+              <tr><th scope="row">octubre de 2026</th><td>2</td></tr>
+              <tr><th scope="row">noviembre de 2026</th><td>6</td></tr>
+              <tr><th scope="row">diciembre de 2026 (en curso)</th><td>1</td></tr>
+            </tbody>
+          </table>
+          </div>
+
+          <figcaption class="chart__caption">Número de caídas según el mes en que ocurrieron. Respuestas recibidas
+            hasta el 18 de diciembre de 2026; diciembre está en curso. Una respuesta con una fecha imposible no se
+            incluye.</figcaption>
+        </figure>
+
+        [Nota] Puntos negros. Sin recuentos: los lugares son texto libre y el número
+        depende de cómo se agrupen (p. ej. «Ronda/Avenida Hispanidad»). El
+        orden no cambia.
+        <div class="places">
+          <h3 class="places__title">Dónde se repiten</h3>
+          <p>Vía Hispanidad es donde más caídas se repiten. También aparecen más de una vez Gómez Laguna, el paseo de la
+            Independencia y la avenida de Miguel Servet.</p>
+        </div>
+
+          ==================== FIN DEL BLOQUE OCULTO ====================
+        -->
+
+        <!--
+          Estudio de lesiones (aprobado el 18/12/2026). Datos de salud: solo
+          respuestas con consentimiento de salud, sin duplicados = 45 caídas.
+          Clasificación manual de los textos libres (descripción, informe y
+          secuelas), por la lesión más importante de cada caída. Son lesiones
+          contadas por cada persona, no diagnósticos verificados.
+            Fractura 13 (28,9 %) · rotura de ligamentos/meniscos o luxación 6 ·
+            esguince 5 · lesión interna 1 · contusión/herida/hematoma 15 ·
+            sin especificar 1 · sin lesión descrita 4.
+            Fractura, rotura, luxación o lesión interna: 20 de 45 (44,4 %).
+            Rodilla: 11 caídas con fractura, rotura o esguince; siguiente zona,
+            muñeca con 3.
+            Mencionan baja laboral sin que se pregunte: 12; de 3 meses o más: 4.
+          Casos únicos (hemoneumotórax, trombosis, riñón): solo se nombran, sin
+          relato. Contar más exige permiso escrito de la persona (CLAUDE.md §6.2).
+        -->
+        <div class="injuries">
+          <h3 class="injuries__title">Qué lesiones causan estas caídas</h3>
+          <ul class="injuries__key">
+            <li><strong>Más de 1 de cada 4</strong> acabó con al menos un hueso roto.</li>
+            <li><strong>Más de 4 de cada 10</strong> sufrieron una fractura, una rotura de ligamentos, una luxación o una
+              lesión interna.</li>
+            <li><strong>La rodilla es la zona más dañada:</strong> fracturas de la meseta tibial, roturas de ligamentos y
+              meniscos, esguinces.</li>
+          </ul>
+          <p class="injuries__detail"><strong>Huesos rotos:</strong> meseta tibial, codo, tobillo, tibia, fémur, húmero,
+            costillas, muñeca, pulgar y dientes.</p>
+          <p class="injuries__detail"><strong>Otras lesiones:</strong> roturas de ligamentos, luxaciones, un
+            hemoneumotórax, una trombosis venosa profunda y una lesión de riñón.</p>
+          <p class="injuries__leave"><strong>Al menos 12 personas</strong> nos han contado que estuvieron de baja, varias
+            durante tres meses o más, sin que el cuestionario lo preguntara.</p>
+        </div>
+
+        <p class="source casos__source">Fuente: cuestionario de la Plataforma. <a
+            href="https://forms.gle/cZX9AiVcX9LEc5qS9" target="_blank" rel="noopener">Rellénalo<span
+              class="visually-hidden"> (se abre en otra pestaña)</span></a> si te has caído.</p>
+
+        <p class="to-top"><a class="link-arrow" href="#arriba"><span class="link-arrow__text">Volver al principio</span> <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </section>
+
+    <!-- Las cinco reivindicaciones (CLAUDE.md §2) con su estado. Sin numerar:
+         no son una secuencia (CLAUDE.md §4). No se suavizan (CLAUDE.md §10).
+         Punto de estado (siempre con el estado escrito al lado):
+           rojo (--alert)  = sin respuesta. Solo donde CLAUDE.md lo dice expresamente.
+           turquesa        = en marcha por la Plataforma.
+           aro gris        = pendiente de la administración.
+         PENDIENTE: confirmar si «Sin publicar», «Pendiente» y «Reclamada» son
+         también «sin respuesta»; si es así, cambiar su modificador a
+         demand__status--sin-respuesta.
+         Donio: solo el enlace. Sin importe recaudado, donantes ni cuenta atrás
+         (CLAUDE.md §3 y §10). -->
+    <section id="pedimos" class="section" aria-labelledby="pedimos-titulo">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="pedimos-titulo">Qué pedimos</h2>
+          <p class="section__intro">Lo que pedimos y en qué punto está cada petición.</p>
+        </header>
+
+        <ul class="demands">
+          <li class="demand">
+            <div class="demand__body">
+              <h3 class="demand__title">El historial técnico de las bicicletas accidentadas</h3>
+              <p class="demand__text">Revisiones, cambios de rueda, kilómetros e incidencias de cada bicicleta accidentada.
+              </p>
+            </div>
+            <div class="demand__status demand__status--sin-respuesta">
+              <span class="demand__dot" aria-hidden="true"></span>
+              <p><span class="visually-hidden">Estado: </span>Sin respuesta desde marzo de 2026</p>
+            </div>
+          </li>
+          <li class="demand">
+            <div class="demand__body">
+              <h3 class="demand__title">Los datos oficiales de siniestralidad, publicados y completos</h3>
+            </div>
+            <div class="demand__status demand__status--pendiente">
+              <span class="demand__dot" aria-hidden="true"></span>
+              <p><span class="visually-hidden">Estado: </span>Sin publicar</p>
+            </div>
+          </li>
+          <li class="demand">
+            <div class="demand__body">
+              <h3 class="demand__title">Un estudio independiente sobre el agarre de las ruedas macizas en mojado</h3>
+            </div>
+            <div class="demand__status demand__status--en-marcha">
+              <span class="demand__dot" aria-hidden="true"></span>
+              <div>
+                <p><span class="visually-hidden">Estado: </span>Lo pagamos nosotros, con un micromecenazgo.</p>
+                <a class="link-arrow" href="https://donio.es/historia/603" target="_blank" rel="noopener"><span
+                    class="link-arrow__text">Colabora en Donio<span class="visually-hidden"> (se abre en otra
+                      pestaña)</span></span> <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="demand">
+            <div class="demand__body">
+              <h3 class="demand__title">Medidas preventivas inmediatas</h3>
+              <p class="demand__text">Detectar las bicis en mal estado, revisar su desgaste, avisar en los días de lluvia
+                y retirar la bici después de un accidente.</p>
+            </div>
+            <div class="demand__status demand__status--pendiente">
+              <span class="demand__dot" aria-hidden="true"></span>
+              <p><span class="visually-hidden">Estado: </span>Pendiente</p>
+            </div>
+          </li>
+          <li class="demand">
+            <div class="demand__body">
+              <h3 class="demand__title">La publicación íntegra de los resultados de la encuesta municipal de septiembre de
+                2026</h3>
+            </div>
+            <div class="demand__status demand__status--pendiente">
+              <span class="demand__dot" aria-hidden="true"></span>
+              <p><span class="visually-hidden">Estado: </span>Reclamada en diciembre de 2026</p>
+            </div>
+          </li>
+        </ul>
+
+        <p class="to-top"><a class="link-arrow" href="#arriba"><span class="link-arrow__text">Volver al principio</span> <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </section>
+
+    <!--
+      ======================================================================
+      OCULTO (decisión del 18/12/2026): sección «Cómo hemos llegado hasta aquí».
+      Para mostrarla, quitar este comentario y también el que oculta el enlace
+      «Cronología» del menú de cabecera.
+
+      [Nota] Pendiente de contenido: fechas del rechazo de la UTE, de la
+      solicitud al Consejo de Transparencia de Aragón y del arranque de la
+      campaña de Donio; nombre «Chusticia d'Aragón» o «Justicia de Aragón».
+      [Nota] PENDIENTE (CLAUDE.md §9, tarea 1): arranque del servicio. La
+      cronología antigua decía febrero de 2025; el Ayuntamiento sitúa la puesta
+      en marcha en enero de 2025. No se resuelve sin fuente.
+      ======================================================================
+    <section id="cronologia" class="section" aria-labelledby="cronologia-titulo">
+      <div class="wrap">
+        <h2 id="cronologia-titulo">Cómo hemos llegado hasta aquí</h2>
+
+        <p class="to-top"><a class="link-arrow" href="#arriba"><span class="link-arrow__text">Volver al principio</span> <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </section>
+    -->
+
+
+    <!-- ¿Te has caído? Pasos inmediatos + dos vías diferenciadas:
+           cuestionario = anónimo, para que la caída cuente en los datos;
+           correo       = no anónimo, para hablar con la Plataforma.
+         El cuestionario se ENLAZA (Google Form), nunca se incrusta ni se
+         sustituye por un formulario propio (CLAUDE.md §6, reglas 4 y 5).
+         «Cada caída cuenta» y la frase de privacidad vienen del cartel
+         assets/tehascaido.png (su texto debe existir en HTML, CLAUDE.md §6). -->
+    <section id="te-has-caido" class="section section--dark help" aria-labelledby="te-has-caido-titulo">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="te-has-caido-titulo">¿Te has caído?</h2>
+          <p class="section__intro">Lo primero eres tú. Después, que tu caída quede registrada.</p>
+        </header>
+
+        <div class="help__grid">
+          <!-- Numerados: aquí sí hay un orden (primero la salud). -->
+          <ol class="steps">
+            <li><strong>Si te has hecho daño, pide atención sanitaria.</strong> En una urgencia, llama al 112. Aunque en
+              el momento no te duela, ve al médico: muchas de las lesiones que nos han contado aparecieron horas o días
+              después.</li>
+            <li><strong>Si puedes hacerlo sin riesgo, haz fotos:</strong> la rueda, el número de la bicicleta, el suelo y
+              el lugar.</li>
+            <li><strong>Apunta</strong> el número de la bici, la estación donde la cogiste, la hora y, si hay testigos,
+              cómo contactar con ellos.</li>
+            <!-- Después de las fotos y los datos: la rueda y el número se
+                 documentan antes de dejar la bici. -->
+            <li><strong>Devuelve la bici a la estación más cercana</strong> o pide ayuda para que te la lleven. Si la
+              dejas sin anclar porque tus lesiones te lo impiden, avisa a Bizi Zaragoza o a la policía.</li>
+            <li><strong>Comunícalo a Bizi Zaragoza y al Ayuntamiento.</strong> Al ponerte en contacto con Bizi, te
+              facilitan un parte de accidente. Si no consta, no cuenta en las cifras oficiales.</li>
+            <li><strong>Guarda los informes médicos</strong>, los partes de baja y los justificantes de gastos.</li>
+          </ol>
+
+          <!-- Las dos vías: alternativas, no secuencia → sin numerar. -->
+          <div class="routes">
+            <div class="route">
+              <h3 class="route__title">Cuéntanos tu caída</h3>
+              <p>Cada caída cuenta, aunque haga meses. Tus datos se usan solo de forma anónima y agregada. No cedemos datos
+                que te identifiquen sin tu permiso.</p>
+              <a class="button button--brand" href="https://forms.gle/cZX9AiVcX9LEc5qS9" target="_blank"
+                rel="noopener">Rellenar el cuestionario<span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+            </div>
+
+            <div class="route">
+              <h3 class="route__title">Escríbenos</h3>
+              <p>Por correo te ofrecemos orientación para reclamar, consejos y ayuda. El correo no es anónimo: sabremos
+                quién eres.</p>
+              <!-- Punto de rotura n.º 2: 35 caracteres sin espacios → .email
+                   (overflow-wrap:anywhere) y <wbr> para que, si parte, sea
+                   antes de la arroba y no a mitad de palabra. -->
+              <a class="button button--outline email"
+                href="mailto:bicicletaspublicasseguras@gmail.com">bicicletaspublicasseguras<wbr>@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="to-top"><a class="link-arrow" href="#arriba"><span class="link-arrow__text">Volver al principio</span> <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </section>
+
+    <!-- El informe técnico: micromecenazgo en Donio (campaña abierta a 18/12/2026).
+         Sin importe recaudado, donantes ni cuenta atrás: el dato vivo lo da Donio
+         (CLAUDE.md §3 y §10). Objetivo y presupuesto sí (CLAUDE.md §3).
+         Textos del cartel assets/crowdfunding.png y de la presentación en Donio.
+         El cartel no se usa: su foto muestra una rueda con dibujo (contradice las
+         fotos documentales), no consta que sea una foto propia y lleva amarillo.
+         PENDIENTE (CLAUDE.md §9, tarea 8): si la campaña cierra, reescribir la
+         sección en pasado con lo recaudado y qué se hizo con ello. -->
+    <!-- Fondo papel mientras «En los medios» esté oculta: el pie es paper-deep y, pegados, se fundían.
+         Al recuperar «En los medios», volver a poner aquí section--deep. -->
+    <section id="informe" class="section" aria-labelledby="informe-titulo">
+      <div class="wrap">
+        <div class="report">
+          <div class="report__intro">
+            <h2 id="informe-titulo">El informe técnico</h2>
+            <p class="report__lead"><strong>Tu ayuda nos da voz.</strong> Queremos financiar un informe técnico
+              independiente sobre la seguridad de las bicicletas y la adherencia de sus ruedas, para apoyar las
+              reclamaciones de las personas accidentadas.</p>
+            <a class="button report__cta" href="https://donio.es/historia/603" target="_blank" rel="noopener">Colabora
+              en Donio<span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+            <p class="report__note">Lo recaudado hasta hoy lo muestra la propia campaña en Donio.</p>
+          </div>
+
+          <dl class="report__facts">
+            <div class="fact">
+              <dt>Qué estudiará</dt>
+              <dd>El tipo de rueda de las bicicletas eléctricas, su agarre, sobre todo con el suelo mojado, y su estado de
+                mantenimiento.</dd>
+            </div>
+            <div class="fact">
+              <dt>Quién lo hará</dt>
+              <dd>Un perito independiente.</dd>
+            </div>
+            <div class="fact">
+              <dt>A quién servirá</dt>
+              <dd>A quienes forman parte de la Plataforma y a cualquier persona usuaria que lo necesite para defender sus
+                intereses tras una caída, en una reclamación ante la concesionaria o el Ayuntamiento, por vía
+                administrativa o judicial.</dd>
+            </div>
+            <div class="fact">
+              <dt>Cuánto cuesta</dt>
+              <dd>El informe cuesta 1.200&nbsp;€ más IVA. El objetivo de la campaña es de 1.500&nbsp;€.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <p class="to-top"><a class="link-arrow" href="#arriba"><span class="link-arrow__text">Volver al principio</span> <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </section>
+
+    <!-- OCULTO (18/12/2026): «En los medios» queda pendiente hasta tener las noticias.
+         Para publicarla hacen falta, de cada una: medio, titular, fecha y enlace real
+         (CLAUDE.md §8, sección 9). Al recuperarla, descomentar también «Prensa» en el menú
+         y devolver section--deep a la sección #informe.
+
+    <section id="prensa" class="section" aria-labelledby="prensa-titulo">
+      <div class="wrap">
+        <h2 id="prensa-titulo">En los medios</h2>
+        [Nota] Paso 8: enlaces reales con medio y fecha.
+
+        <p class="to-top"><a class="link-arrow" href="#arriba"><span class="link-arrow__text">Volver al principio</span> <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </section>
+
+    FIN DEL BLOQUE OCULTO -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="site-footer__name">Plataforma por unas Bicicletas Públicas Seguras en Zaragoza</p>
+
+      <div class="site-footer__grid">
+        <section class="site-footer__block" aria-labelledby="pie-contacto">
+          <h2 id="pie-contacto" class="site-footer__heading">Contacto</h2>
+          <ul class="site-footer__list">
+            <li>
+              <span class="site-footer__label">Correo</span>
+              <a class="email" href="mailto:bicicletaspublicasseguras@gmail.com">bicicletaspublicasseguras@gmail.com</a>
+            </li>
+            <li>
+              <span class="site-footer__label">Instagram</span>
+              <a href="https://www.instagram.com/bicicletaspublicasseguras/">@bicicletaspublicasseguras</a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="site-footer__block" aria-labelledby="pie-privacidad">
+          <h2 id="pie-privacidad" class="site-footer__heading">Privacidad</h2>
+          <p>Esta web no usa cookies ni herramientas de seguimiento. El cuestionario de accidentes es un formulario de
+            Google con su propia cláusula de privacidad; la Plataforma trata sus respuestas de forma agregada y anónima.
+          </p>
+        </section>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>Esta web no está vinculada al Ayuntamiento de Zaragoza, a Bizi Zaragoza ni a la UTE Serveo-PBSC.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

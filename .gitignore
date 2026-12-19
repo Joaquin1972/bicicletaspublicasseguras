@@ -1,0 +1,20 @@
+# Documentos internos: se quedan solo en el ordenador.
+CLAUDE.md
+conversacion-web-plataforma.md
+
+# Imágenes que la web no usa (carteles de campaña y fotos provisionales).
+# Si la web pasa a usar alguna, quitarla de esta lista.
+assets/crowdfunding.png
+assets/nocojasbicillueve.jpeg
+assets/nocojasbicillueve2.jpeg
+assets/tehascaido.png
+assets/estadobicis/foto1.jpg
+assets/estadobicis/foto2.jpg
+assets/estadobicis/foto4.jpeg
+assets/estadobicis/foto5.jpeg
+assets/estadobicis/foto6.jpeg
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

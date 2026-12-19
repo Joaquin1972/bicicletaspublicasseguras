@@ -1,0 +1,1196 @@
+/* ==========================================================================
+   Plataforma por unas Bicicletas Públicas Seguras en Zaragoza
+   Mobile-first: estilos base = móvil; las media queries añaden hacia arriba.
+   Puntos de ruptura permitidos (CLAUDE.md §5): 34, 40, 52, 58, 62, 74 rem.
+   Nunca overflow-x:hidden para tapar un desborde.
+   ========================================================================== */
+
+/* 1. Tokens
+   ------------------------------------------------------------------------- */
+:root {
+  /* Color — CLAUDE.md §4. El turquesa es el ÚNICO acento.
+     --alert está reservado al punto de estado «sin respuesta». */
+  --paper: #f1f2ef;
+  --paper-deep: #e4e7e1;
+  --ink: #16222c;
+  --ink-soft: #5a646d;
+  --brand: #019da9;
+  --alert: #b5321b;
+  --rule: #c9cec7;
+
+  /* Tipografía */
+  --font: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --measure: 64ch;
+
+  /* Escala fluida (sin px fijos) */
+  --step--1: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.1875rem, 1.08rem + 0.5vw, 1.4375rem);
+  --step-2: clamp(1.5rem, 1.25rem + 1.2vw, 2.125rem);
+  --step-3: clamp(1.875rem, 1.4rem + 2.3vw, 3rem);
+  --step-4: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+
+  /* Espaciado */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  /* Reducido el 18/12/2026 (antes clamp(3rem, 2rem + 5vw, 6rem)): cada sección
+     ya cambia de fondo y el blanco entre secciones sobraba. 40 px en móvil, ~72 en escritorio. */
+  --space-section: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+
+  /* Maquetación */
+  --container: 74rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --tap: 2.75rem;
+  /* 44 px: objetivo táctil mínimo */
+
+  /* Foco: tinta sobre claro, papel sobre oscuro (nunca turquesa). */
+  --focus: var(--ink);
+}
+
+/* 2. Reset mínimo
+   ------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+/* Desplazamiento suave en los saltos a anclas: segunda animación de la página,
+   por decisión del 18/12/2026, aun contradiciendo CLAUDE.md §4 («una sola
+   animación, el contador»). Con «reducir movimiento» el salto es instantáneo. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+  padding: 0;
+}
+
+/* 3. Tipografía
+   ------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--step-4);
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: var(--step-3);
+  letter-spacing: -0.03em;
+}
+
+h3 {
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+p,
+li {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--brand);
+  text-decoration-thickness: 0.125em;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* 4. Foco visible en todo elemento interactivo
+   ------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 0.1875rem solid var(--focus);
+  outline-offset: 0.1875rem;
+  border-radius: 0.125rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* 5. Utilidades
+   ------------------------------------------------------------------------- */
+.wrap {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2xs);
+  left: var(--space-2xs);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-s);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Correo largo sin espacios: punto de rotura n.º 2 de CLAUDE.md. */
+.email {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+/* 6. Secciones
+   ------------------------------------------------------------------------- */
+.section {
+  padding-block: var(--space-section);
+}
+
+.section--deep {
+  background: var(--paper-deep);
+}
+
+/* Fondos oscuros: solo Alerta (2) y ¿Te has caído? (7). */
+.section--dark {
+  --focus: var(--paper);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.section>.wrap>h2 {
+  margin-bottom: var(--space-l);
+}
+
+/* Cabecera de sección con entradilla. */
+.section__head {
+  margin-bottom: var(--space-l);
+}
+
+.section__intro {
+  max-width: 48ch;
+  margin-top: var(--space-s);
+  color: var(--ink-soft);
+  font-size: var(--step-1);
+}
+
+/* Sobre fondo oscuro, --ink-soft no llega a AA: el secundario es --rule. */
+.section--dark .section__intro {
+  color: var(--rule);
+}
+
+/* Línea de fuente: cada cifra lleva la suya (CLAUDE.md §6, regla 1). */
+.source {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+/* Botón principal y enlace con flecha (llamadas). */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0.625rem 1.25rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 0.25rem;
+}
+
+.button:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+}
+
+/* Turquesa con texto en tinta (≈5:1). Solo para la llamada principal de una
+   vista con fondo oscuro, donde el botón en tinta no se vería. */
+.button--brand {
+  background: var(--brand);
+  color: var(--ink);
+}
+
+.button--brand:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* Botón secundario sobre oscuro: solo contorno. */
+.button--outline {
+  background: transparent;
+  color: var(--paper);
+  border: 2px solid var(--paper);
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: var(--tap);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Solo el texto va subrayado; la flecha no. */
+.link-arrow__text {
+  text-decoration-line: underline;
+  text-decoration-color: var(--brand);
+  text-decoration-thickness: 0.125em;
+  text-underline-offset: 0.2em;
+}
+
+.link-arrow:hover .link-arrow__text {
+  text-decoration-color: currentColor;
+}
+
+/* «Volver al principio» al final de cada sección. Lleva a la cabecera
+   (#arriba) para que se vea el menú. Desplazamiento suave: ver html. */
+.to-top {
+  max-width: none;
+  margin-top: var(--space-m);
+  font-size: var(--step--1);
+  text-align: end;
+}
+
+/* La alerta no usa .section: su enlace va en un .wrap propio, pegado a la foto. */
+.alert>.wrap {
+  padding-bottom: var(--space-m);
+}
+
+.alert .to-top {
+  margin-top: 0;
+}
+
+/* 7. Cabecera
+   ------------------------------------------------------------------------- */
+.site-header {
+  /* Fondo propio: sin él, mix-blend-mode del logo no tiene con qué mezclarse. */
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+  padding-block: var(--space-xs) var(--space-2xs);
+}
+
+.brand {
+  display: block;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+/* El JPEG es cuadrado y con mucho blanco alrededor: se recorta arriba y abajo
+   con object-fit y el blanco se funde con el papel. PROVISIONAL hasta logo.svg. */
+.brand__logo {
+  --logo-w: 7rem;
+  width: var(--logo-w);
+  height: calc(var(--logo-w) * 0.62);
+  /* el dibujo ocupa del 20 % al 75 % del alto */
+  object-fit: cover;
+  object-position: 50% 50%;
+  mix-blend-mode: multiply;
+  /* El dibujo empieza a ~11 % del borde: se alinea con el margen del texto. */
+  margin-inline-start: calc(var(--logo-w) * -0.11);
+}
+
+.site-nav {
+  width: 100%;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3xs);
+  /* Alinea el texto del primer enlace con el margen, sin salirse del gutter. */
+  margin-inline: calc(-1 * var(--space-2xs));
+}
+
+.site-nav__list li {
+  max-width: none;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding-inline: var(--space-2xs);
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-decoration-color: transparent;
+  white-space: nowrap;
+}
+
+.site-nav a:hover {
+  text-decoration-color: var(--brand);
+}
+
+@media (min-width: 58rem) {
+  .site-header__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-l);
+    padding-block: var(--space-xs);
+  }
+
+  .brand__logo {
+    --logo-w: 8.5rem;
+  }
+
+  .site-nav {
+    width: auto;
+  }
+
+  .site-nav__list {
+    justify-content: flex-end;
+    margin-inline: 0 calc(-1 * var(--space-2xs));
+  }
+}
+
+/* 8. Hero
+   En móvil, las llamadas van antes que el contador: quien acaba de caerse
+   (audiencia n.º 1) debe ver «Qué hacer» sin desplazarse por la cifra.
+   ------------------------------------------------------------------------- */
+.hero {
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--space-section);
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+/* Antetítulo: discreto, en tinta suave; no compite con el contador. */
+.eyebrow {
+  margin-bottom: var(--space-xs);
+  color: var(--ink-soft);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Móvil: titular → llamadas → entradilla (orden del HTML). */
+.hero__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+  margin-top: var(--space-m);
+}
+
+.hero__lede {
+  max-width: 42ch;
+  margin-top: var(--space-l);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.hero__lede p+p {
+  margin-top: var(--space-s);
+}
+
+/* Contador: el único golpe visual de la vista. */
+.counter__figure {
+  max-width: none;
+}
+
+.counter__pre,
+.counter__unit {
+  display: block;
+}
+
+.counter__pre {
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+.counter__num {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  font-size: clamp(4.5rem, 2.5rem + 12vw, 10rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Trazo de marcador: cubre casi toda la altura de la cifra (.72em),
+   nunca una franja fina, que parecería tachado. */
+.counter__num::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.03em;
+  right: -0.03em;
+  bottom: 0.1em;
+  height: 0.72em;
+  background: var(--brand);
+}
+
+.counter__unit,
+.counter__fallback {
+  max-width: 16ch;
+  margin-top: var(--space-2xs);
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.counter__source {
+  max-width: 38ch;
+  margin-top: var(--space-m);
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+/* Sin JS no hay contador: se muestra la frase de <noscript>. */
+.no-js .counter__figure {
+  display: none;
+}
+
+@media (min-width: 58rem) {
+  /* Mismo orden que en móvil (titular → llamadas → texto): con el texto de
+     tres párrafos, las llamadas al final quedaban fuera de la primera
+     pantalla. El contador se alinea arriba, junto al titular. */
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .hero__counter {
+    padding-top: var(--space-xl);
+  }
+}
+
+/* 9. Alerta
+   Fondo oscuro, foto a sangre. Móvil: texto y debajo la foto de borde a borde.
+   Escritorio: foto a la izquierda, a sangre hasta el borde de la ventana.
+   ------------------------------------------------------------------------- */
+.alert__grid {
+  display: grid;
+}
+
+.alert__body {
+  padding: var(--space-section) var(--gutter) var(--space-xl);
+}
+
+.alert__body h2 {
+  max-width: 20ch;
+  font-size: var(--step-3);
+}
+
+.alert__lead {
+  margin-top: var(--space-m);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.alert__while {
+  margin-top: var(--space-l);
+  font-weight: 600;
+}
+
+ul.alert__list {
+  margin-top: var(--space-2xs);
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.alert__list li+li {
+  margin-top: var(--space-2xs);
+}
+
+.alert__responsibility {
+  margin-top: var(--space-l);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--ink-soft);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Texto secundario sobre oscuro: --rule da contraste AA sobre --ink. */
+.alert__source {
+  margin-top: var(--space-m);
+  color: var(--rule);
+  font-size: var(--step--1);
+}
+
+.alert__photo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+}
+
+.alert__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+.alert__figure figcaption {
+  padding: var(--space-xs) var(--gutter) var(--space-l);
+  color: var(--rule);
+  font-size: var(--step--1);
+}
+
+/* En tablet, el cuadrado ocuparía media pantalla: se apaisa. */
+@media (min-width: 34rem) {
+  .alert__photo {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (min-width: 58rem) {
+  .alert__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "foto texto";
+  }
+
+  .alert__body {
+    grid-area: texto;
+    align-self: center;
+    max-width: 40rem;
+    padding-inline: clamp(2rem, 1rem + 3vw, 4rem) var(--gutter);
+  }
+
+  .alert__figure {
+    grid-area: foto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* La foto sigue la altura del texto, sin imponer la suya. */
+  .alert__photo {
+    flex: 1 1 auto;
+    min-height: 28rem;
+    aspect-ratio: auto;
+  }
+}
+
+/* 10. Cifras oficiales: registro tipo expediente
+   Filas con la cifra a la izquierda y el texto + fuente a la derecha. Sin
+   turquesa ni marcador: lo oficial se distingue de lo propio (§6, regla 6).
+   ------------------------------------------------------------------------- */
+.ledger {
+  border-top: 2px solid var(--ink);
+}
+
+.ledger__item {
+  padding-block: var(--space-m);
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger__fig {
+  font-size: var(--step-3);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ledger__pre {
+  font-size: var(--step-0);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.ledger__text {
+  margin-top: var(--space-2xs);
+  font-size: var(--step-1);
+}
+
+.ledger__body .source {
+  margin-top: var(--space-2xs);
+}
+
+/* Desde 40rem, columna de cifras común a todas las filas (subgrid). */
+@media (min-width: 40rem) {
+  .ledger {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--space-l);
+  }
+
+  .ledger__item {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+
+  .ledger__text {
+    margin-top: 0;
+  }
+}
+
+/* 11. Nuestros casos: datos propios
+   ------------------------------------------------------------------------- */
+
+/* El argumento central, con el trazo de marcador. */
+.key {
+  margin-bottom: var(--space-xl);
+}
+
+.key__claim {
+  max-width: 32ch;
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Trazo de marcador en texto que puede partirse en varias líneas: fondo en
+   cada fragmento (box-decoration-break), .72em de alto, nunca una franja fina. */
+.marker {
+  padding-inline: 0.06em;
+  background: linear-gradient(var(--brand), var(--brand)) left 0 bottom 0.12em / 100% 0.72em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.key__why {
+  max-width: 46ch;
+  margin-top: var(--space-s);
+  font-size: var(--step-1);
+}
+
+/* Rejilla de cuatro (punto de rotura n.º 4): 1 / 2 × 2 / 4. */
+.stats {
+  display: grid;
+  gap: var(--space-m) var(--space-l);
+  margin-bottom: var(--space-xl);
+}
+
+.stat {
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--ink-soft);
+}
+
+.stat__fig {
+  display: block;
+  margin-bottom: var(--space-3xs);
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 34rem) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 62rem) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Gráfico mensual (punto de rotura n.º 1). En móvil, columnas de 2rem y
+   desplazamiento horizontal con aviso; desde 40rem cabe sin desplazar. */
+.chart {
+  margin-bottom: var(--space-xl);
+}
+
+.chart__lead {
+  margin-top: var(--space-2xs);
+}
+
+.chart__hint {
+  margin-top: var(--space-s);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.chart__scroll {
+  margin-top: var(--space-m);
+  padding-bottom: var(--space-2xs);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.chart__plot {
+  --unidad: 1rem;
+  display: grid;
+  grid-template-columns: repeat(20, minmax(2rem, 1fr));
+}
+
+.chart__col {
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.chart__val {
+  margin-bottom: var(--space-3xs);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Barra: 4px redondeados arriba, recta en la base, como mucho 1.5rem de ancho. */
+.chart__bar {
+  width: min(1.5rem, 100% - 0.5rem);
+  height: calc(var(--v) * var(--unidad));
+  background: var(--brand);
+  border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.chart__mes {
+  width: 100%;
+  padding-top: var(--space-3xs);
+  border-top: 1px solid var(--ink-soft);
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.chart__year {
+  grid-row: 2;
+  grid-column: var(--desde) / span var(--meses);
+  margin-top: var(--space-2xs);
+  padding-inline-start: var(--space-2xs);
+  border-inline-start: 1px solid var(--ink-soft);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.chart__caption {
+  max-width: var(--measure);
+  margin-top: var(--space-s);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+@media (min-width: 40rem) {
+  .chart__hint {
+    display: none;
+  }
+
+  .chart__plot {
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 58rem) {
+  .chart__plot {
+    --unidad: 1.25rem;
+  }
+}
+
+/* Vías que se repiten. */
+.places {
+  margin-bottom: var(--space-l);
+}
+
+.places__title {
+  margin-bottom: var(--space-2xs);
+}
+
+/* Qué lesiones causan estas caídas. Sin marcador: el golpe visual de la
+   vista es «Más de 1 de cada 3». */
+.injuries {
+  margin-bottom: var(--space-l);
+}
+
+.injuries__title {
+  margin-bottom: var(--space-s);
+  font-size: var(--step-2);
+  font-weight: 700;
+}
+
+.injuries__key {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.injuries__key li {
+  font-size: var(--step-1);
+  line-height: 1.4;
+}
+
+.injuries__detail {
+  margin-top: var(--space-m);
+}
+
+.injuries__detail+.injuries__detail {
+  margin-top: var(--space-2xs);
+}
+
+.injuries__leave {
+  margin-top: var(--space-m);
+}
+
+/* Sin max-width: el filete superior ocupa todo el ancho. */
+.casos__source {
+  max-width: none;
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--rule);
+}
+
+/* 12. Qué pedimos
+   Filas tipo expediente: la petición y su estado. Desde 52rem (rejilla de
+   reivindicaciones, CLAUDE.md §5) el estado pasa a una columna propia.
+   ------------------------------------------------------------------------- */
+.demands {
+  border-top: 2px solid var(--ink);
+}
+
+/* max-width: none anula el límite general de <li> (64ch): la fila y su
+   filete ocupan todo el ancho; la medida la limita la columna del texto. */
+.demand {
+  max-width: none;
+  padding-block: var(--space-m);
+  border-bottom: 1px solid var(--rule);
+}
+
+.demand__title {
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.demand__text {
+  margin-top: var(--space-2xs);
+}
+
+.demand__status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  margin-top: var(--space-s);
+  font-weight: 600;
+}
+
+/* Punto de estado: centrado en la primera línea del texto. Nunca va solo:
+   el estado siempre está escrito al lado. */
+.demand__dot {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.4em;
+  margin-top: calc((1lh - 0.75rem) / 2);
+  border: 2px solid var(--ink-soft);
+  border-radius: 50%;
+}
+
+/* Rojo: reservado al estado «sin respuesta» (CLAUDE.md §4). */
+.demand__status--sin-respuesta .demand__dot {
+  background: var(--alert);
+  border-color: var(--alert);
+}
+
+.demand__status--en-marcha .demand__dot {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+@media (min-width: 52rem) {
+  .demand {
+    display: grid;
+    grid-template-columns: minmax(0, 40rem) minmax(0, 19rem);
+    column-gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .demand__status {
+    margin-top: 0;
+  }
+}
+
+/* 13. ¿Te has caído?
+   Pasos numerados (son una secuencia) y las dos vías. Desde 62rem (rejilla
+   de la sección del formulario, CLAUDE.md §5), pasos a la izquierda y vías a
+   la derecha. Golpe visual de la vista: el botón turquesa del cuestionario.
+   ------------------------------------------------------------------------- */
+.help__grid {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.steps {
+  counter-reset: paso;
+  border-top: 1px solid var(--ink-soft);
+}
+
+/* El número va en posición absoluta, no en una rejilla: con grid, cada trozo
+   de texto suelto del <li> se volvía una celda y el texto se partía palabra
+   a palabra. */
+.steps li {
+  counter-increment: paso;
+  position: relative;
+  max-width: none;
+  padding-block: var(--space-s);
+  padding-inline-start: 2.25rem;
+  border-bottom: 1px solid var(--ink-soft);
+  line-height: 1.5;
+}
+
+.steps li::before {
+  content: counter(paso);
+  position: absolute;
+  inset-inline-start: 0;
+  top: var(--space-s);
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps strong {
+  font-weight: 700;
+}
+
+.route {
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--ink-soft);
+}
+
+.route+.route {
+  margin-top: var(--space-l);
+}
+
+.route__title {
+  font-size: var(--step-2);
+  font-weight: 700;
+}
+
+.route p {
+  margin-top: var(--space-2xs);
+  color: var(--paper);
+}
+
+.route .button {
+  margin-top: var(--space-m);
+}
+
+@media (min-width: 62rem) {
+  .help__grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: var(--space-xl);
+    align-items: start;
+  }
+}
+
+/* 14. El informe técnico (micromecenazgo)
+   Móvil: entradilla, botón y los cuatro datos. 40rem: datos en 2 × 2.
+   58rem: entradilla y botón a la izquierda, datos a la derecha.
+   ------------------------------------------------------------------------- */
+.report {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.report__lead {
+  margin-top: var(--space-s);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.report__cta {
+  margin-top: var(--space-m);
+}
+
+.report__note {
+  margin-top: var(--space-xs);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.report__facts {
+  display: grid;
+  gap: var(--space-m) var(--space-l);
+}
+
+.fact {
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--ink-soft);
+}
+
+.fact dt {
+  font-weight: 700;
+}
+
+.fact dd {
+  max-width: var(--measure);
+  margin: var(--space-3xs) 0 0;
+}
+
+@media (min-width: 40rem) {
+  .report__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 58rem) {
+  .report {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    column-gap: var(--space-xl);
+    align-items: start;
+  }
+}
+
+/* 15. Pie
+   ------------------------------------------------------------------------- */
+.site-footer {
+  background: var(--paper-deep);
+  border-top: 1px solid var(--rule);
+  padding-block: var(--space-xl) var(--space-l);
+  font-size: var(--step--1);
+}
+
+.site-footer__name {
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-wrap: balance;
+  margin-bottom: var(--space-l);
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.site-footer__heading {
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: var(--space-xs);
+}
+
+.site-footer__list li+li {
+  margin-top: var(--space-2xs);
+}
+
+.site-footer__label {
+  display: block;
+  color: var(--ink-soft);
+}
+
+/* Enlaces del pie como objetivos táctiles de 44 px de alto. */
+.site-footer__list a {
+  display: inline-block;
+  padding-block: 0.625rem;
+  font-size: var(--step-0);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.site-footer__bottom {
+  margin-top: var(--space-l);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+
+@media (min-width: 40rem) {
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl);
+  }
+}
