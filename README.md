@@ -13,7 +13,6 @@ caídas: datos con su fuente, lo que pedimos y qué hacer si te has caído.
 - Cuestionario de caídas: https://forms.gle/cZX9AiVcX9LEc5qS9
 - Correo: bicicletaspublicasseguras@gmail.com
 - Instagram: [@bicicletaspublicasseguras](https://www.instagram.com/bicicletaspublicasseguras/)
-- X: [@cerocaidasbizi](https://x.com/cerocaidasbizi)
 - Micromecenazgo del informe técnico: https://donio.es/historia/603
 
 ## Cómo está hecha
