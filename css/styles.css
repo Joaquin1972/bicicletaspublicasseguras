@@ -929,6 +929,38 @@ ul.alert__list {
   border-top: 1px solid var(--rule);
 }
 
+/* 11 bis. Vídeos e imágenes
+   Rejilla intrínseca (sin punto de ruptura nuevo): una columna en móvil, dos
+   en tablet, tres en escritorio. Los vídeos son verticales; todos se muestran
+   en 9:16 con fondo de tinta, para que las filas queden alineadas aunque cada
+   móvil grabe con una proporción algo distinta.
+   ------------------------------------------------------------------------- */
+.media__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-l) var(--space-m);
+}
+
+.media__item {
+  max-width: none;
+}
+
+.media__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: var(--ink);
+  border-radius: 0.25rem;
+}
+
+.media__caption {
+  margin-top: var(--space-xs);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
 /* 12. Qué pedimos
    Filas tipo expediente: la petición y su estado. Desde 52rem (rejilla de
    reivindicaciones, CLAUDE.md §5) el estado pasa a una columna propia.

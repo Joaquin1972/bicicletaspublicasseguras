@@ -40,6 +40,7 @@
         <ul class="site-nav__list">
           <li><a href="#cifras">Cifras</a></li>
           <li><a href="#casos">Nuestros casos</a></li>
+          <li><a href="#videos">Vídeos e imágenes</a></li>
           <li><a href="#pedimos">Qué pedimos</a></li>
           <!-- Oculto mientras la sección de cronología esté oculta:
           <li><a href="#cronologia">Cronología</a></li> -->
@@ -415,6 +416,64 @@
       </div>
     </section>
 
+    <!-- Vídeos e imágenes (añadida el 22/12/2026): material documental propio,
+         grabado por personas de la Plataforma, que han dado su consentimiento
+         para publicarlo con su nick. Pie: autor y fecha (la del nombre del
+         fichero original). Lugar: aún no se conoce (CLAUDE.md §6: «siempre que
+         se conozcan»).
+         Ficheros: copias sin sonido ni metadatos, imagen sin recomprimir
+         (ffmpeg -c:v copy -an -map_metadata -1 -movflags +faststart) y portada
+         sacada del propio vídeo. Los originales no se publican (.gitignore).
+         Sin reproducción automática; preload="none" para no gastar datos del
+         móvil hasta que se pulsa. Nada incrustado de YouTube ni Instagram.
+         PENDIENTE: una frase por vídeo que diga qué se ve (accesibilidad), el
+         lugar, y las fotos, que se añadirán aquí con su fecha y lugar. -->
+    <section id="videos" class="section" aria-labelledby="videos-titulo">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="videos-titulo">Vídeos e imágenes</h2>
+        </header>
+
+        <ul class="media__list">
+          <li class="media__item">
+            <figure class="media">
+              <video class="media__video" controls preload="none" playsinline width="576" height="1024"
+                poster="assets/videos/video-2026-12-18.jpg" aria-labelledby="video-1-pie">
+                <source src="assets/videos/video-2026-12-18.mp4" type="video/mp4">
+                <a href="assets/videos/video-2026-12-18.mp4">Ver el vídeo</a>
+              </video>
+              <figcaption id="video-1-pie" class="media__caption">Grabado por nico el
+                <time datetime="2026-12-18">18 de diciembre de 2026</time>.</figcaption>
+            </figure>
+          </li>
+          <li class="media__item">
+            <figure class="media">
+              <video class="media__video" controls preload="none" playsinline width="478" height="850"
+                poster="assets/videos/video-2026-12-21-1.jpg" aria-labelledby="video-2-pie">
+                <source src="assets/videos/video-2026-12-21-1.mp4" type="video/mp4">
+                <a href="assets/videos/video-2026-12-21-1.mp4">Ver el vídeo</a>
+              </video>
+              <figcaption id="video-2-pie" class="media__caption">Grabado por francescu el
+                <time datetime="2026-12-21">21 de diciembre de 2026</time>.</figcaption>
+            </figure>
+          </li>
+          <li class="media__item">
+            <figure class="media">
+              <video class="media__video" controls preload="none" playsinline width="464" height="832"
+                poster="assets/videos/video-2026-12-21-2.jpg" aria-labelledby="video-3-pie">
+                <source src="assets/videos/video-2026-12-21-2.mp4" type="video/mp4">
+                <a href="assets/videos/video-2026-12-21-2.mp4">Ver el vídeo</a>
+              </video>
+              <figcaption id="video-3-pie" class="media__caption">Grabado por nico el
+                <time datetime="2026-12-21">21 de diciembre de 2026</time>.</figcaption>
+            </figure>
+          </li>
+        </ul>
+
+        <p class="to-top"><a class="link-arrow" href="#arriba"><span class="link-arrow__text">Volver al principio</span> <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </section>
+
     <!-- Las cinco reivindicaciones (CLAUDE.md §2) con su estado. Sin numerar:
          no son una secuencia (CLAUDE.md §4). No se suavizan (CLAUDE.md §10).
          Punto de estado (siempre con el estado escrito al lado):
@@ -425,8 +484,10 @@
          también «sin respuesta»; si es así, cambiar su modificador a
          demand__status--sin-respuesta.
          Donio: solo el enlace. Sin importe recaudado, donantes ni cuenta atrás
-         (CLAUDE.md §3 y §10). -->
-    <section id="pedimos" class="section" aria-labelledby="pedimos-titulo">
+         (CLAUDE.md §3 y §10).
+         Fondo gris desde el 22/12/2026, para alternar con «Vídeos e imágenes»
+         (claro), que va justo antes. -->
+    <section id="pedimos" class="section section--deep" aria-labelledby="pedimos-titulo">
       <div class="wrap">
         <header class="section__head">
           <h2 id="pedimos-titulo">Qué pedimos</h2>
