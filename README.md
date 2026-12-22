@@ -3,7 +3,7 @@
 Web del colectivo ciudadano de personas usuarias de Bizi Zaragoza que han sufrido
 caídas: datos con su fuente, lo que pedimos y qué hacer si te has caído.
 
-**Versión de prueba:** https://joaquin1972.github.io/bicicletaspublicasseguras/
+**Web:** https://bicicletaspublicasseguras.es/
 
 > Esta web no está vinculada al Ayuntamiento de Zaragoza, a Bizi Zaragoza ni a la
 > UTE Serveo-PBSC.
@@ -27,6 +27,8 @@ index.html        la página
 css/styles.css    estilos, pensados primero para el móvil
 js/main.js        contador de días sin respuesta
 assets/           logo y fotografías
+robots.txt        permite a los buscadores indexar la web
+_headers          cabeceras de Cloudflare Pages: la copia de pages.dev no se indexa
 ```
 
 ## Verla en tu ordenador
@@ -51,7 +53,6 @@ y entra en http://localhost:8000.
 - Debe verse sin desbordes de 320 a 1440 px de ancho, con foco de teclado visible
   y contraste suficiente.
 
-## Antes de publicar en el dominio definitivo
+## Pendiente
 
-- Quitar de `index.html` la línea `<meta name="robots" content="noindex, nofollow">`.
-- Añadir `canonical`, `og:url` y `og:image`.
+- Añadir `og:image` (`assets/og.jpg`, 1200 × 630) cuando exista la imagen.

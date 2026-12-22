@@ -1,0 +1,5 @@
+# Cabeceras de Cloudflare Pages (este fichero no se publica).
+# La copia en bicicletaspublicasseguras.pages.dev no debe salir en los buscadores:
+# solo se indexa https://bicicletaspublicasseguras.es/
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
