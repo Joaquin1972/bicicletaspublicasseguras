@@ -429,8 +429,8 @@
          sacada del propio vídeo. Los originales no se publican (.gitignore).
          Sin reproducción automática; preload="none" para no gastar datos del
          móvil hasta que se pulsa. Nada incrustado de YouTube ni Instagram.
-         PENDIENTE: una frase por vídeo que diga qué se ve (accesibilidad), el
-         lugar, y las fotos, que se añadirán aquí con su fecha y lugar. -->
+         PENDIENTE: una frase por vídeo que diga qué se ve (accesibilidad) y el
+         lugar. Vídeos y fotos van cada uno en su carrusel, centrados (24/12/2026). -->
     <section id="videos" class="section" aria-labelledby="videos-titulo">
       <div class="wrap">
         <header class="section__head">
@@ -444,41 +444,115 @@
             <a href="mailto:bicicletaspublicasseguras@gmail.com">correo electrónico</a> y nuestro grupo de WhatsApp.</p>
         </header>
 
-        <ul class="media__list">
-          <li class="media__item">
-            <figure class="media">
-              <video class="media__video" controls preload="none" playsinline width="576" height="1024"
-                poster="assets/videos/video-2026-12-18.jpg" aria-labelledby="video-1-pie">
-                <source src="assets/videos/video-2026-12-18.mp4" type="video/mp4">
-                <a href="assets/videos/video-2026-12-18.mp4">Ver el vídeo</a>
-              </video>
-              <figcaption id="video-1-pie" class="media__caption">Grabado por nico el
-                <time datetime="2026-12-18">18 de diciembre de 2026</time>.</figcaption>
-            </figure>
-          </li>
-          <li class="media__item">
-            <figure class="media">
-              <video class="media__video" controls preload="none" playsinline width="478" height="850"
-                poster="assets/videos/video-2026-12-21-1.jpg" aria-labelledby="video-2-pie">
-                <source src="assets/videos/video-2026-12-21-1.mp4" type="video/mp4">
-                <a href="assets/videos/video-2026-12-21-1.mp4">Ver el vídeo</a>
-              </video>
-              <figcaption id="video-2-pie" class="media__caption">Grabado por francescu el
-                <time datetime="2026-12-21">21 de diciembre de 2026</time>.</figcaption>
-            </figure>
-          </li>
-          <li class="media__item">
-            <figure class="media">
-              <video class="media__video" controls preload="none" playsinline width="464" height="832"
-                poster="assets/videos/video-2026-12-21-2.jpg" aria-labelledby="video-3-pie">
-                <source src="assets/videos/video-2026-12-21-2.mp4" type="video/mp4">
-                <a href="assets/videos/video-2026-12-21-2.mp4">Ver el vídeo</a>
-              </video>
-              <figcaption id="video-3-pie" class="media__caption">Grabado por nico el
-                <time datetime="2026-12-21">21 de diciembre de 2026</time>.</figcaption>
-            </figure>
-          </li>
-        </ul>
+        <!-- Vídeos en carrusel (24/12/2026): uno cada vez, cada uno con su pie. Al pasar a
+             otro, el que se estaba viendo se pausa (js/main.js). -->
+        <div class="gallery gallery--videos" data-carrusel>
+          <div class="gallery__track" id="videos-pista" data-carrusel-pista tabindex="0" role="region"
+            aria-roledescription="carrusel" aria-label="Vídeos de bicicletas">
+            <div class="gallery__slide" role="group" aria-roledescription="vídeo" aria-label="1 de 3">
+              <figure class="media">
+                <video class="media__video" controls preload="none" playsinline width="576" height="1024"
+                  poster="assets/videos/video-2026-12-18.jpg" aria-labelledby="video-1-pie">
+                  <source src="assets/videos/video-2026-12-18.mp4" type="video/mp4">
+                  <a href="assets/videos/video-2026-12-18.mp4">Ver el vídeo</a>
+                </video>
+                <figcaption id="video-1-pie" class="media__caption">Grabado por nico el
+                  <time datetime="2026-12-18">18 de diciembre de 2026</time>.</figcaption>
+              </figure>
+            </div>
+            <div class="gallery__slide" role="group" aria-roledescription="vídeo" aria-label="2 de 3">
+              <figure class="media">
+                <video class="media__video" controls preload="none" playsinline width="478" height="850"
+                  poster="assets/videos/video-2026-12-21-1.jpg" aria-labelledby="video-2-pie">
+                  <source src="assets/videos/video-2026-12-21-1.mp4" type="video/mp4">
+                  <a href="assets/videos/video-2026-12-21-1.mp4">Ver el vídeo</a>
+                </video>
+                <figcaption id="video-2-pie" class="media__caption">Grabado por francescu el
+                  <time datetime="2026-12-21">21 de diciembre de 2026</time>.</figcaption>
+              </figure>
+            </div>
+            <div class="gallery__slide" role="group" aria-roledescription="vídeo" aria-label="3 de 3">
+              <figure class="media">
+                <video class="media__video" controls preload="none" playsinline width="464" height="832"
+                  poster="assets/videos/video-2026-12-21-2.jpg" aria-labelledby="video-3-pie">
+                  <source src="assets/videos/video-2026-12-21-2.mp4" type="video/mp4">
+                  <a href="assets/videos/video-2026-12-21-2.mp4">Ver el vídeo</a>
+                </video>
+                <figcaption id="video-3-pie" class="media__caption">Grabado por nico el
+                  <time datetime="2026-12-21">21 de diciembre de 2026</time>.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="gallery__controls">
+            <button class="gallery__btn" type="button" data-carrusel-anterior aria-controls="videos-pista"
+              aria-label="Vídeo anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 5-7 7 7 7" /></svg></button>
+            <p class="gallery__count" aria-live="polite"><span class="visually-hidden">Vídeo </span><span
+                data-carrusel-posicion>1</span> de 3</p>
+            <button class="gallery__btn" type="button" data-carrusel-siguiente aria-controls="videos-pista"
+              aria-label="Vídeo siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 5 7 7-7 7" /></svg></button>
+          </div>
+        </div>
+
+        <!-- Fotos (24/12/2026): carrusel de la estación 144, Ostáriz Forcén: Brazal (el pie
+             solo da el número, por decisión del autor). Copias de 1600 y 960 px sin
+             metadatos ni GPS; los originales (assets/estadobicis/IMG_*.jpg) no se publican.
+             Sin JS es una tira que se desliza con el dedo o la barra; con JS se añaden los
+             botones y el contador. Sin pase automático (CLAUDE.md §4). -->
+        <div class="gallery gallery--fotos" data-carrusel>
+          <figure class="gallery__figure">
+            <div class="gallery__track" id="fotos-pista" data-carrusel-pista tabindex="0" role="region"
+              aria-roledescription="carrusel" aria-label="Fotos de bicicletas de la estación 144">
+              <div class="gallery__slide" role="group" aria-roledescription="foto" aria-label="1 de 4">
+                <img src="assets/fotos/foto-2026-12-23-1.jpg"
+                  srcset="assets/fotos/foto-2026-12-23-1-960.jpg 960w, assets/fotos/foto-2026-12-23-1.jpg 1600w"
+                  sizes="(min-width: 44rem) 40rem, calc(100vw - 2 * clamp(1rem, 0.5rem + 2.5vw, 2rem))"
+                  width="1600" height="902" loading="lazy" decoding="async"
+                  alt="Rueda de una bicicleta pública vista de frente: el centro de la cubierta está completamente liso y solo quedan restos del dibujo en los bordes.">
+              </div>
+              <div class="gallery__slide" role="group" aria-roledescription="foto" aria-label="2 de 4">
+                <img src="assets/fotos/foto-2026-12-23-2.jpg"
+                  srcset="assets/fotos/foto-2026-12-23-2-960.jpg 960w, assets/fotos/foto-2026-12-23-2.jpg 1600w"
+                  sizes="(min-width: 44rem) 40rem, calc(100vw - 2 * clamp(1rem, 0.5rem + 2.5vw, 2rem))"
+                  width="1600" height="902" loading="lazy" decoding="async"
+                  alt="Rueda trasera de una bicicleta pública vista de lado: la cubierta está gastada y lisa en la zona que apoya en el suelo.">
+              </div>
+              <div class="gallery__slide" role="group" aria-roledescription="foto" aria-label="3 de 4">
+                <img src="assets/fotos/foto-2026-12-23-3.jpg"
+                  srcset="assets/fotos/foto-2026-12-23-3-960.jpg 960w, assets/fotos/foto-2026-12-23-3.jpg 1600w"
+                  sizes="(min-width: 44rem) 40rem, calc(100vw - 2 * clamp(1rem, 0.5rem + 2.5vw, 2rem))"
+                  width="1600" height="902" loading="lazy" decoding="async"
+                  alt="Manillar de una bicicleta pública junto a su anclaje, visto desde el sillín: a la derecha, pasado el cambio de marchas, el tubo está al descubierto, sin puño.">
+              </div>
+              <div class="gallery__slide" role="group" aria-roledescription="foto" aria-label="4 de 4">
+                <img src="assets/fotos/foto-2026-12-23-4.jpg"
+                  srcset="assets/fotos/foto-2026-12-23-4-960.jpg 960w, assets/fotos/foto-2026-12-23-4.jpg 1600w"
+                  sizes="(min-width: 44rem) 40rem, calc(100vw - 2 * clamp(1rem, 0.5rem + 2.5vw, 2rem))"
+                  width="1600" height="902" loading="lazy" decoding="async"
+                  alt="Manillar de una bicicleta pública anclada en la estación, visto desde el sillín: a los dos lados, pasados el freno y el cambio, el tubo está al descubierto, sin puños.">
+              </div>
+            </div>
+            <figcaption class="media__caption">Fotografiadas por Joaquin el
+              <time datetime="2026-12-23">23 de diciembre de 2026</time> en la estación 144.</figcaption>
+          </figure>
+
+          <div class="gallery__controls">
+            <button class="gallery__btn" type="button" data-carrusel-anterior aria-controls="fotos-pista"
+              aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 5-7 7 7 7" /></svg></button>
+            <p class="gallery__count" aria-live="polite"><span class="visually-hidden">Foto </span><span
+                data-carrusel-posicion>1</span> de 4</p>
+            <button class="gallery__btn" type="button" data-carrusel-siguiente aria-controls="fotos-pista"
+              aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 5 7 7-7 7" /></svg></button>
+          </div>
+        </div>
 
         <p class="to-top"><a class="link-arrow" href="#arriba"><span class="link-arrow__text">Volver al principio</span> <span aria-hidden="true">↑</span></a></p>
       </div>

@@ -14,6 +14,10 @@ assets/estadobicis/foto4.jpeg
 assets/estadobicis/foto5.jpeg
 assets/estadobicis/foto6.jpeg
 
+# Fotos originales tal como salen del móvil: llevan GPS y datos del teléfono.
+# La web usa copias reducidas y sin metadatos en assets/fotos/.
+assets/estadobicis/IMG_*.jpg
+
 # Vídeos originales tal como llegan (fecha_autor.mp4, con sonido) y el vídeo de
 # campaña pendiente de decidir. La web usa copias sin sonido ni metadatos con
 # guiones en el nombre (video-AAAA-MM-DD.mp4), que sí se suben.

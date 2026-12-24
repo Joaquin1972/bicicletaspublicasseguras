@@ -930,21 +930,11 @@ ul.alert__list {
 }
 
 /* 11 bis. Vídeos e imágenes
-   Rejilla intrínseca (sin punto de ruptura nuevo): una columna en móvil, dos
-   en tablet, tres en escritorio. Los vídeos son verticales; todos se muestran
-   en 9:16 con fondo de tinta, para que las filas queden alineadas aunque cada
-   móvil grabe con una proporción algo distinta.
+   Dos carruseles centrados, uno debajo de otro: vídeos y fotos (24/12/2026;
+   antes los vídeos iban en rejilla de tres). Los vídeos son verticales; todos
+   se muestran en 9:16 con fondo de tinta, aunque cada móvil grabe con una
+   proporción algo distinta.
    ------------------------------------------------------------------------- */
-.media__list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-  gap: var(--space-l) var(--space-m);
-}
-
-.media__item {
-  max-width: none;
-}
-
 .media__video {
   display: block;
   width: 100%;
@@ -959,6 +949,119 @@ ul.alert__list {
   margin-top: var(--space-xs);
   color: var(--ink-soft);
   font-size: var(--step--1);
+}
+
+/* Carrusel (24/12/2026). Tira horizontal con desplazamiento nativo y
+   «scroll-snap»: se pasa con el dedo, la rueda o el teclado (la pista recibe
+   el foco) y funciona sin JS. Con JS se ocultan las barras y aparecen los
+   botones. Sin pase automático. Orden: la foto o el vídeo, su pie y los
+   botones. Centrado y con ancho máximo: a todo el ancho resultaba demasiado
+   grande. En el móvil ocupa el ancho de la columna. */
+.gallery {
+  margin-inline: auto;
+}
+
+.gallery + .gallery {
+  margin-top: var(--space-xl);
+}
+
+/* Vídeos verticales: 20rem (320 × 569 px), centrados en una pista de 28rem
+   para que cada pie quepa en una línea (el más largo mide unos 405 px). */
+.gallery--videos {
+  max-width: 28rem;
+}
+
+.gallery--videos .media__video {
+  max-width: 20rem;
+  margin-inline: auto;
+}
+
+/* Fotos apaisadas 16:9: 40rem (640 × 360 px). */
+.gallery--fotos {
+  max-width: 40rem;
+}
+
+.gallery__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: var(--space-s);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  border-radius: 0.25rem;
+}
+
+.js .gallery__track {
+  scrollbar-width: none;
+}
+
+.js .gallery__track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery__slide {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.gallery__slide img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--ink);
+  border-radius: 0.25rem;
+}
+
+/* Botones como los iconos de contacto: tinta sobre disco turquesa. */
+.gallery__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.no-js .gallery__controls {
+  display: none;
+}
+
+.gallery__btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.gallery__btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.gallery__btn[aria-disabled="true"] {
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.gallery__count {
+  min-width: 3.5em;
+  text-align: center;
+  font-weight: 600;
+}
+
+.gallery .media__caption {
+  max-width: none;
+  text-align: center;
+  text-wrap: balance;
 }
 
 /* 12. Qué pedimos

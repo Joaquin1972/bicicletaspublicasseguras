@@ -52,5 +52,57 @@
     window.requestAnimationFrame(paso);
   }
 
+  /* Carruseles de vídeos y de fotos. Sin JS la pista ya se desliza
+     (scroll-snap); esto añade los botones y el contador, y pausa el vídeo que
+     sale de la vista. Los botones se marcan con aria-disabled y no con
+     disabled, para que el foco no se pierda al llegar al final. */
+  function iniciarCarrusel(c) {
+    var pista = c.querySelector('[data-carrusel-pista]');
+    var anterior = c.querySelector('[data-carrusel-anterior]');
+    var siguiente = c.querySelector('[data-carrusel-siguiente]');
+    var posicion = c.querySelector('[data-carrusel-posicion]');
+    var diapositivas = pista ? pista.children : [];
+    if (!pista || !anterior || !siguiente || !posicion || diapositivas.length < 2) return;
+
+    var reducir = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var actual = -1;
+    var pendiente = false;
+
+    // Distancia entre dos diapositivas seguidas (ancho + hueco).
+    function paso() {
+      return diapositivas[1].offsetLeft - diapositivas[0].offsetLeft || pista.clientWidth;
+    }
+
+    function pintar() {
+      pendiente = false;
+      var i = Math.max(0, Math.min(diapositivas.length - 1, Math.round(pista.scrollLeft / paso())));
+      if (i === actual) return;
+      actual = i;
+      Array.prototype.forEach.call(pista.querySelectorAll('video'), function (v) {
+        if (!diapositivas[i].contains(v) && !v.paused) v.pause();
+      });
+      posicion.textContent = String(i + 1);
+      anterior.setAttribute('aria-disabled', String(i === 0));
+      siguiente.setAttribute('aria-disabled', String(i === diapositivas.length - 1));
+    }
+
+    function ir(i) {
+      if (i < 0 || i >= diapositivas.length) return;
+      pista.scrollTo({ left: i * paso(), behavior: reducir ? 'auto' : 'smooth' });
+    }
+
+    anterior.addEventListener('click', function () { ir(actual - 1); });
+    siguiente.addEventListener('click', function () { ir(actual + 1); });
+    pista.addEventListener('scroll', function () {
+      if (pendiente) return;
+      pendiente = true;
+      window.requestAnimationFrame(pintar);
+    }, { passive: true });
+
+    pintar();
+  }
+
   iniciarContador();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-carrusel]'), iniciarCarrusel);
 })();
