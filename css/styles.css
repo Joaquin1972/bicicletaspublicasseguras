@@ -1200,6 +1200,33 @@ ul.alert__list {
   margin-top: var(--space-m);
 }
 
+/* La franquicia del seguro: debajo de pasos y vías, con el mismo filete y
+   título que las vías, y su línea de fuente. */
+.insurance {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--ink-soft);
+}
+
+.insurance__title {
+  font-size: var(--step-2);
+  font-weight: 700;
+}
+
+.insurance p {
+  margin-top: var(--space-s);
+}
+
+.insurance__title+p {
+  margin-top: var(--space-2xs);
+}
+
+/* Sobre fondo oscuro, --ink-soft no llega a AA: el secundario es --rule. */
+.insurance__source {
+  color: var(--rule);
+  font-size: var(--step--1);
+}
+
 @media (min-width: 62rem) {
   .help__grid {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
