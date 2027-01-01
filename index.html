@@ -430,7 +430,9 @@
          Sin reproducción automática; preload="none" para no gastar datos del
          móvil hasta que se pulsa. Nada incrustado de YouTube ni Instagram.
          PENDIENTE: una frase por vídeo que diga qué se ve (accesibilidad) y el
-         lugar. Vídeos y fotos van cada uno en su carrusel, centrados (24/12/2026). -->
+         lugar. Vídeos y fotos van cada uno en su carrusel, centrados (24/12/2026).
+         Vídeos 4 y 5 (nico, 30/12/2026 y 1/1/2027) añadidos el 1/1/2027. El 4 dice la
+         estación (255, visible en el vídeo), con la forma del pie de las fotos: solo el número. -->
     <section id="videos" class="section" aria-labelledby="videos-titulo">
       <div class="wrap">
         <header class="section__head">
@@ -450,7 +452,7 @@
         <div class="gallery gallery--videos" data-carrusel>
           <div class="gallery__track" id="videos-pista" data-carrusel-pista tabindex="0" role="region"
             aria-roledescription="carrusel" aria-label="Vídeos de bicicletas">
-            <div class="gallery__slide" role="group" aria-roledescription="vídeo" aria-label="1 de 3">
+            <div class="gallery__slide" role="group" aria-roledescription="vídeo" aria-label="1 de 5">
               <figure class="media">
                 <video class="media__video" controls preload="none" playsinline width="576" height="1024"
                   poster="assets/videos/video-2026-12-18.jpg" aria-labelledby="video-1-pie">
@@ -461,7 +463,7 @@
                   <time datetime="2026-12-18">18 de diciembre de 2026</time>.</figcaption>
               </figure>
             </div>
-            <div class="gallery__slide" role="group" aria-roledescription="vídeo" aria-label="2 de 3">
+            <div class="gallery__slide" role="group" aria-roledescription="vídeo" aria-label="2 de 5">
               <figure class="media">
                 <video class="media__video" controls preload="none" playsinline width="478" height="850"
                   poster="assets/videos/video-2026-12-21-1.jpg" aria-labelledby="video-2-pie">
@@ -472,7 +474,7 @@
                   <time datetime="2026-12-21">21 de diciembre de 2026</time>.</figcaption>
               </figure>
             </div>
-            <div class="gallery__slide" role="group" aria-roledescription="vídeo" aria-label="3 de 3">
+            <div class="gallery__slide" role="group" aria-roledescription="vídeo" aria-label="3 de 5">
               <figure class="media">
                 <video class="media__video" controls preload="none" playsinline width="464" height="832"
                   poster="assets/videos/video-2026-12-21-2.jpg" aria-labelledby="video-3-pie">
@@ -483,6 +485,28 @@
                   <time datetime="2026-12-21">21 de diciembre de 2026</time>.</figcaption>
               </figure>
             </div>
+            <div class="gallery__slide" role="group" aria-roledescription="vídeo" aria-label="4 de 5">
+              <figure class="media">
+                <video class="media__video" controls preload="none" playsinline width="576" height="1024"
+                  poster="assets/videos/video-2026-12-30.jpg" aria-labelledby="video-4-pie">
+                  <source src="assets/videos/video-2026-12-30.mp4" type="video/mp4">
+                  <a href="assets/videos/video-2026-12-30.mp4">Ver el vídeo</a>
+                </video>
+                <figcaption id="video-4-pie" class="media__caption">Grabado por nico el
+                  <time datetime="2026-12-30">30 de diciembre de 2026</time> en la estación 255.</figcaption>
+              </figure>
+            </div>
+            <div class="gallery__slide" role="group" aria-roledescription="vídeo" aria-label="5 de 5">
+              <figure class="media">
+                <video class="media__video" controls preload="none" playsinline width="576" height="1024"
+                  poster="assets/videos/video-2027-01-01.jpg" aria-labelledby="video-5-pie">
+                  <source src="assets/videos/video-2027-01-01.mp4" type="video/mp4">
+                  <a href="assets/videos/video-2027-01-01.mp4">Ver el vídeo</a>
+                </video>
+                <figcaption id="video-5-pie" class="media__caption">Grabado por nico el
+                  <time datetime="2027-01-01">1 de enero de 2027</time>.</figcaption>
+              </figure>
+            </div>
           </div>
 
           <div class="gallery__controls">
@@ -491,7 +515,7 @@
                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m15 5-7 7 7 7" /></svg></button>
             <p class="gallery__count" aria-live="polite"><span class="visually-hidden">Vídeo </span><span
-                data-carrusel-posicion>1</span> de 3</p>
+                data-carrusel-posicion>1</span> de 5</p>
             <button class="gallery__btn" type="button" data-carrusel-siguiente aria-controls="videos-pista"
               aria-label="Vídeo siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none"
                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
