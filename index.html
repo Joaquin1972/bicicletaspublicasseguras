@@ -45,8 +45,7 @@
           <li><a href="#cronologia">Cronología</a></li> -->
           <li><a href="#te-has-caido">¿Te has caído?</a></li>
           <li><a href="#informe">Informe</a></li>
-          <!-- Oculto mientras la sección «En los medios» esté oculta:
-          <li><a href="#prensa">Prensa</a></li> -->
+          <li><a href="#prensa">Prensa</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
@@ -167,16 +166,28 @@
 
     <!-- Cifras oficiales (CLAUDE.md §7, tabla «Oficiales»). Van separadas y
          visualmente distintas de las propias (CLAUDE.md §6, regla 6).
-         Redacción literal de CLAUDE.md salvo «en Zaragoza» (ficha 1) y
-         «de septiembre de 2026» (ficha 4, de la reivindicación 5).
-         PENDIENTE: el colectivo está localizando la referencia de cada dato
-         (documento o enlace) para poder enlazarla. -->
+         Redacción literal de CLAUDE.md salvo «en Zaragoza» (ficha 1).
+         Desde el 2/1/2027 cada fuente lleva enlace (comprobado ese día que dice
+         la cifra), y la ficha de la encuesta (antes «Unas 140.000 personas
+         recibieron la encuesta») pasa a ser dos, con los resultados publicados
+         por el Ayuntamiento el 1/1/2027:
+         - 5,83 y «mayor margen de mejora»: nota municipal 368108, literal.
+         - 7,04 en 2016 (1.894 respuestas de 25.682 abonados): Arainfo,
+           14/3/2017; no dice quién hizo la encuesta. Aragón Digital da 7,4: errata.
+         - 3.277: nota municipal. «Cerca de 140.000 clientes», el 2,3 %, las 46
+           preguntas (30 básicas y 16 voluntarias) y «solo se ha publicado una
+           parte»: elDiario.es, 1/1/2027. Los 140.000 y las 46 preguntas también
+           en la nota municipal del 7/9/2026 (recogida por aea.plus; no se ha
+           encontrado en zaragoza.es). 3.277 / 140.000 = 2,34 %. -->
     <section id="cifras" class="section" aria-labelledby="cifras-titulo">
       <div class="wrap">
         <header class="section__head">
           <h2 id="cifras-titulo">Las cifras que sí son públicas</h2>
+          <!-- Segunda frase aprobada el 2/1/2027: avisa de que las cifras de accidentes son
+               un suelo. Sin la cifra propia (CLAUDE.md §6, regla 6): enlaza a #casos. -->
           <p class="section__intro">Lo que han publicado el Ayuntamiento, la Policía Local y la prensa. Cada dato, con
-            su fuente.</p>
+            su fuente. Las cifras de accidentes solo recogen los que alguien comunicó, y muchos no se comunican, como
+            muestran <a href="#casos">nuestros casos</a>.</p>
         </header>
 
         <ul class="ledger">
@@ -184,7 +195,7 @@
             <p class="ledger__fig">256</p>
             <div class="ledger__body">
               <p class="ledger__text">siniestros con bicicleta en Zaragoza en 2025, frente a 130 en 2024.</p>
-              <p class="source">Fuente: Memoria de la Policía Local de Zaragoza, 2025.</p>
+              <p class="source">Fuente: <a href="https://www.zaragoza.es/cont/paginas/catalogopublicaciones/doc/12476.pdf#page=17" target="_blank" rel="noopener">Memoria de la Policía Local de Zaragoza, 2025<span class="visually-hidden"> (se abre en otra pestaña)</span></a> (PDF, página 16).</p>
             </div>
           </li>
           <li class="ledger__item">
@@ -192,23 +203,38 @@
             <div class="ledger__body">
               <p class="ledger__text">incidentes comunicados entre enero de 2025 y marzo de 2026, sobre 8,6 millones de
                 usos. De ellos, 22 tienen expediente.</p>
-              <p class="source">Fuente: Ayuntamiento de Zaragoza, mayo de 2026.</p>
+              <p class="source">Fuente: <a href="https://www.zaragoza.es/sede/servicio/noticia/355547" target="_blank" rel="noopener">Ayuntamiento de Zaragoza, mayo de 2026<span class="visually-hidden"> (se abre en otra pestaña)</span></a>.</p>
             </div>
           </li>
           <li class="ledger__item">
             <p class="ledger__fig">54,6&nbsp;%</p>
             <div class="ledger__body">
-              <!-- PENDIENTE: medio y enlace de la noticia; aclarar qué son los 139
-                   (¿caídas?, ¿accidentes con Bizi?). Texto literal de CLAUDE.md. -->
+              <!-- Texto literal de CLAUDE.md. Fuente localizada el 2/1/2027: El Español,
+                   7/11/2025 (Judit Macarro). Los 139 son todos los accidentes desde que
+                   arrancó el servicio; los datos los dio Diego Marco, gerente de Serveo
+                   Servicios en Aragón («los datos que la empresa ya ha podido recopilar»).
+                   Ojo: el subtítulo de la noticia dice 135 y el cuerpo, 139. -->
               <p class="ledger__text">de los accidentes fueron caídas. 105 de 139, en días de lluvia.</p>
-              <p class="source">Fuente: prensa, noviembre de 2025.</p>
+              <p class="source">Fuente: <a href="https://www.elespanol.com/aragon/actualidad/zaragoza/20251107/caidas-centran-accidentes-bizi-zaragoza-mayoria-produjeron-dias-lluvias/1003744004656_0.html" target="_blank" rel="noopener">El Español, 7 de noviembre de 2025<span class="visually-hidden"> (se abre en otra pestaña)</span></a>, con datos de la concesionaria.</p>
             </div>
           </li>
           <li class="ledger__item">
-            <p class="ledger__fig"><span class="ledger__pre">Unas</span> 140.000</p>
+            <p class="ledger__fig">5,83</p>
             <div class="ledger__body">
-              <p class="ledger__text">personas recibieron la encuesta municipal de septiembre de 2026.</p>
-              <p class="source">Fuente: Ayuntamiento de Zaragoza, septiembre de 2026.</p>
+              <p class="ledger__text">sobre 10: la nota que dieron al servicio quienes respondieron la encuesta municipal
+                de septiembre de 2026. En la de 2016, con el sistema anterior, fue 7,04. Según el Ayuntamiento, «la
+                disponibilidad y el estado de las bicicletas presentan el mayor margen de mejora».</p>
+              <p class="source">Fuente: <a href="https://www.zaragoza.es/sede/servicio/noticia/368108" target="_blank" rel="noopener">Ayuntamiento de Zaragoza, 1 de enero de 2027<span class="visually-hidden"> (se abre en otra pestaña)</span></a>.
+                La de 2016: <a href="https://arainfo.org/las-personas-usuarias-del-servicio-bizi-puntuan-el-sistema-con-un-notable/" target="_blank" rel="noopener">Arainfo, 14 de marzo de 2017<span class="visually-hidden"> (se abre en otra pestaña)</span></a>.</p>
+            </div>
+          </li>
+          <li class="ledger__item">
+            <p class="ledger__fig">3.277</p>
+            <div class="ledger__body">
+              <p class="ledger__text">de unas 140.000 personas usuarias respondieron esa encuesta: el 2,3&nbsp;%. De sus 46
+                preguntas, el Ayuntamiento solo ha publicado una parte.</p>
+              <p class="source">Fuente: <a href="https://www.zaragoza.es/sede/servicio/noticia/368108" target="_blank" rel="noopener">Ayuntamiento de Zaragoza, 1 de enero de 2027<span class="visually-hidden"> (se abre en otra pestaña)</span></a> y
+                <a href="https://www.eldiario.es/aragon/sociedad/gobierno-zaragoza-presume-bizi-encuesta-afectados-caidas-tachan-tomadura-pelo_1_13769725.html" target="_blank" rel="noopener">elDiario.es, 1 de enero de 2027<span class="visually-hidden"> (se abre en otra pestaña)</span></a>.</p>
             </div>
           </li>
           <!--
@@ -627,6 +653,17 @@
           <li class="demand">
             <div class="demand__body">
               <h3 class="demand__title">Un estudio independiente sobre el agarre de las ruedas macizas en mojado</h3>
+              <!-- Añadido el 2/1/2027. La nota municipal del 1/1/2027 dice: «Un estudio
+                   independiente realizado por Bikinnov Mobility Laboratory Test ha
+                   constatado una adherencia en frenada superior a la de las cubiertas
+                   neumáticas estándar, tanto en pavimento seco como mojado», tras contar
+                   que en verano se cambiaron las Tannus V2 por las V5. No dice si el ensayo
+                   se hizo con ruedas nuevas: por eso el texto no lo afirma.
+                   PENDIENTE: confirmar que el informe de Donio mide las ruedas de la calle. -->
+              <p class="demand__text">El Ayuntamiento cita <a href="https://www.zaragoza.es/sede/servicio/noticia/368108" target="_blank" rel="noopener">un ensayo de laboratorio de Bikinnov<span class="visually-hidden"> (se abre en otra pestaña)</span></a> según el cual
+                sus ruedas tienen «una adherencia en frenada superior a la de las cubiertas neumáticas estándar», en
+                seco y en mojado. Queremos saber cómo agarran en mojado las ruedas tal como están en la calle, después de
+                meses de uso.</p>
             </div>
             <div class="demand__status demand__status--en-marcha">
               <span class="demand__dot" aria-hidden="true"></span>
@@ -656,7 +693,7 @@
             </div>
             <div class="demand__status demand__status--pendiente">
               <span class="demand__dot" aria-hidden="true"></span>
-              <p><span class="visually-hidden">Estado: </span>Reclamada en diciembre de 2026</p>
+              <p><span class="visually-hidden">Estado: </span>Solo se ha publicado una parte (1&nbsp;de enero de 2027)</p>
             </div>
           </li>
         </ul>
@@ -801,7 +838,7 @@
          sección en pasado con lo recaudado y qué se hizo con ello. -->
     <!-- Fondos del final, alternos para que no se fundan: informe gris, contacto claro, pie gris.
          Si vuelve «En los medios»: informe claro, prensa gris, contacto claro, pie gris. -->
-    <section id="informe" class="section section--deep" aria-labelledby="informe-titulo">
+    <section id="informe" class="section" aria-labelledby="informe-titulo">
       <div class="wrap">
         <div class="report">
           <div class="report__intro">
@@ -841,21 +878,30 @@
       </div>
     </section>
 
-    <!-- OCULTO (18/12/2026): «En los medios» queda pendiente hasta tener las noticias.
-         Para publicarla hacen falta, de cada una: medio, titular, fecha y enlace real
-         (CLAUDE.md §8, sección 9). Al recuperarla, descomentar también «Prensa» en el menú,
-         quitar section--deep de #informe y ponérselo a esta sección.
-
-    <section id="prensa" class="section" aria-labelledby="prensa-titulo">
+    <!-- En los medios (oculta el 18/12/2026, recuperada el 2/1/2027): noticias que nombran
+         a la Plataforma, con medio, fecha, titular literal y enlace (CLAUDE.md §8). La más
+         reciente primero. Fondo gris: informe claro, prensa gris, contacto claro (CLAUDE.md §4).
+         Titulares comprobados el 2/1/2027; el de Aragón Digital ya no coincide con su dirección. -->
+    <section id="prensa" class="section section--deep" aria-labelledby="prensa-titulo">
       <div class="wrap">
-        <h2 id="prensa-titulo">En los medios</h2>
-        [Nota] Paso 8: enlaces reales con medio y fecha.
+        <header class="section__head">
+          <h2 id="prensa-titulo">En los medios</h2>
+        </header>
+
+        <ul class="press">
+          <li class="press__item">
+            <p class="press__meta">elDiario.es · <time datetime="2027-01-01">1 de enero de 2027</time></p>
+            <p class="press__title"><a href="https://www.eldiario.es/aragon/sociedad/gobierno-zaragoza-presume-bizi-encuesta-afectados-caidas-tachan-tomadura-pelo_1_13769725.html" target="_blank" rel="noopener">El Gobierno de Zaragoza presume del Bizi con una encuesta que los afectados por las caídas tachan de “tomadura de pelo”<span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
+          </li>
+          <li class="press__item">
+            <p class="press__meta">Aragón Digital · <time datetime="2027-01-01">1 de enero de 2027</time></p>
+            <p class="press__title"><a href="https://www.aragondigital.es/articulo/zaragoza/usuarios-bizi-zaragoza-alarmados-resultado-encuestas-es-tomadura-pelo/202701011913581031462.html" target="_blank" rel="noopener">Una plataforma no se cree las encuestas de Bizi Zaragoza: “Es una tomadura de pelo”<span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
+          </li>
+        </ul>
 
         <p class="to-top"><a class="link-arrow" href="#arriba"><span class="link-arrow__text">Volver al principio</span> <span aria-hidden="true">↑</span></a></p>
       </div>
     </section>
-
-    FIN DEL BLOQUE OCULTO -->
 
     <!-- Contacto (añadida el 19/12/2026; CLAUDE.md §8 la tenía en el pie y allí se ha quitado
          para no repetirla). Iconos con la forma de cada marca (Simple Icons, CC0) pero en los
